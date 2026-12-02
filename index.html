@@ -259,6 +259,81 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 .intro .tag,.intro h1,.intro .chips,.intro .stage-col{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .intro h1{animation-delay:.08s}.intro .chips{animation-delay:.18s}.intro .stage-col{animation-delay:.12s}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* ---------- calculator ---------- */
+.calc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.pill:hover{color:var(--ink);border-color:var(--line-2)}
+.pill.on{color:#0b0b0f;background:var(--chrome-soft);border-color:transparent}
+.calc-own{display:inline-flex;align-items:center;gap:6px;background:var(--bg-2);border:1px solid var(--line);border-radius:99px;padding:3px 12px 3px 14px;font-size:13px;color:var(--muted)}
+.calc-own input{width:70px;background:transparent;border:none;color:var(--ink);font:inherit;font-size:15px;font-weight:700;text-align:right;padding:4px 0;font-variant-numeric:tabular-nums}
+.calc-own input:focus{outline:none}.calc-own:focus-within{border-color:var(--silver)}
+.calc-own em{font-style:normal}
+.calc-out{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-2)}
+.calc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.calc-row span{color:var(--body)}
+.calc-row b{font-family:var(--display);font-weight:600;font-size:20px;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--chrome-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-row:nth-child(2) b{font-size:15px}
+.calc-work{padding:10px 15px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.calc-meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 15px;font-size:13px;color:var(--muted)}
+.calc-meta b{color:var(--ink)}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+.calc-row b span{display:inline-block}
+/* ---------- preparation animation ---------- */
+.prep{width:100%;max-width:460px;margin:0 auto;display:block;overflow:visible}
+.prep .bench{stroke:#3a3a44;stroke-width:1.5}
+.prep .app{fill:rgba(216,216,222,.07);stroke:#9a9aa4;stroke-width:1.3}
+.prep .app-l{stroke:#9a9aa4;stroke-width:1.5}
+.prep .disp{fill:#0b1410;stroke:#3a4a40;stroke-width:.8}
+.prep .read{font-family:var(--text);font-size:7.5px;font-weight:700;fill:#7cf0a8;font-variant-numeric:tabular-nums}
+.prep .glass{fill:none;stroke:#b9b9c2;stroke-width:1.5;stroke-linejoin:round}
+.prep .grad{stroke:#7d7d86;stroke-width:1}
+.prep .mark{font-family:var(--text);font-size:7px;fill:#8d8d98}
+.prep .tag-s{font-family:var(--text);font-size:9px;font-weight:600;fill:#8d8d98}
+.prep .powder{fill:#8a3a12;transition:opacity .5s}
+.prep .water,.prep .cyl,.prep .bfill{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.2s cubic-bezier(.4,.1,.2,1),fill 1.4s}
+.prep .water{fill:rgba(170,200,230,.22)}
+.prep .cyl,.prep .bfill{fill:url(#am)}
+.prep .fall circle{fill:#8a3a12;opacity:0}
+.prep .rod{stroke:#d8d8de;stroke-width:2;stroke-linecap:round;opacity:0;transform-origin:150px 190px;transition:opacity .4s}
+.prep .pour1,.prep .pour2{fill:none;stroke:#c8701e;stroke-width:3;stroke-linecap:round;stroke-dasharray:5 6;opacity:0;transition:opacity .4s}
+.prep .bottle{fill:rgba(200,112,30,.12);stroke:#c8701e;stroke-width:1.4}
+.prep .cap{fill:#b4b4bc}
+.prep .lab rect{fill:#f2c48f;stroke:#fff;stroke-width:.6}
+.prep .lab text{font-family:Georgia,serif;font-size:6.5px;fill:#b42318}
+.prep .lab .lab-s{font-family:var(--text);font-size:4.6px;fill:#5a2a0c}
+.prep .lab{opacity:0;transform:translateX(30px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.prep .bal,.prep .lab{transform-box:view-box}
+/* 1 weigh */
+.prep[data-s="1"] .powder{animation:heap 1.4s ease-out}
+@keyframes heap{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
+/* 2 water in beaker */
+.prep[data-s="2"] .water{transform:scaleY(.72)}
+/* 3 dissolve */
+.prep[data-s="3"] .powder,.prep[data-s="4"] .powder,.prep[data-s="5"] .powder,.prep[data-s="6"] .powder{opacity:0}
+.prep[data-s="3"] .water{transform:scaleY(.74);fill:rgba(200,112,30,.75);transition-delay:0s,.6s}
+.prep[data-s="3"] .fall circle{animation:drop .9s ease-in 2}
+.prep[data-s="3"] .fall circle:nth-child(2){animation-delay:.2s}.prep[data-s="3"] .fall circle:nth-child(3){animation-delay:.35s}.prep[data-s="3"] .fall circle:nth-child(4){animation-delay:.5s}
+@keyframes drop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60px)}}
+.prep[data-s="3"] .rod{opacity:1;animation:stir .5s ease-in-out infinite alternate}
+@keyframes stir{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+/* 4 make up volume */
+.prep[data-s="4"] .water{transform:scaleY(.06);fill:rgba(200,112,30,.75)}
+.prep[data-s="4"] .cyl{transform:scaleY(1)}
+.prep[data-s="4"] .pour1{opacity:1;animation:dash .5s linear infinite}
+/* 5 fill bottle */
+.prep[data-s="5"] .water,.prep[data-s="6"] .water{transform:scaleY(0);fill:rgba(200,112,30,.75)}
+.prep[data-s="5"] .bfill,.prep[data-s="6"] .bfill{transform:scaleY(.86)}
+.prep[data-s="5"] .pour2{opacity:1;animation:dash .5s linear infinite}
+/* 6 label */
+.prep[data-s="6"] .lab{opacity:1;transform:none}
+.prep-list{margin-top:16px}
+#prep-t{display:none}
+#prep-cap{min-height:0}
+#prep-cap b{font-size:11px}
+.prep-list li{color:var(--muted);transition:color .3s}
+.prep-list li.cur{color:var(--ink)}
+.prep-list li.cur::before{background:var(--chrome-soft);color:#0b0b0f;border-color:transparent}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
 .stage{margin:4px auto 0;width:210px;height:292px}
@@ -313,7 +388,7 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 </header>
 <main class="wrap">
 <nav class="toc" id="toc" aria-label="Sections">
-<a href="#label">Label</a><a href="#composition">Composition</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#works">How it works</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a><a href="#faq">FAQ</a>
+<a href="#label">Label</a><a href="#composition">Composition</a><a href="#calc">Calculator</a><a href="#prep">Preparation</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#works">How it works</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a><a href="#faq">FAQ</a>
 </nav>
 <div class="alert">NOT TO BE SWALLOWED IN LARGE AMOUNTS<span>Gargle and spit out. Keep out of reach of children.</span></div>
 <section class="card rv" id="label">
@@ -366,6 +441,68 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 <tr><td>Povidone-Iodine</td><td>1 g</td></tr>
 <tr><td>Purified water</td><td>q.s. to 100 ml</td></tr>
 </table>
+</section>
+<section class="card rv" id="calc">
+<h2><span class="ic">🧮</span>Formula calculator</h2>
+<p class="note" style="margin-bottom:12px">Scale the formula to any batch size. Based on povidone-iodine 1 g in 100 ml (1% w/v).</p>
+<div class="calc-pick" role="group" aria-label="Batch volume">
+<button type="button" class="pill" data-v="50">50 ml</button><button type="button" class="pill on" data-v="100">100 ml</button><button type="button" class="pill" data-v="250">250 ml</button><button type="button" class="pill" data-v="500">500 ml</button>
+<label class="calc-own"><span>Custom</span><input id="calc-v" type="number" inputmode="decimal" min="10" max="5000" step="10" value="100" aria-label="Custom volume in ml"><em>ml</em></label>
+</div>
+<div class="calc-out">
+<div class="calc-row"><span>Povidone-iodine</span><b><span id="c-pvp">1.00</span> g</b></div>
+<div class="calc-row"><span>Purified water</span><b>q.s. to <span id="c-vol">100</span> ml</b></div>
+<div class="calc-work" id="c-work">1 g × (100 ml ÷ 100 ml) = 1.00 g</div>
+<div class="calc-meta"><span>Strength <b>1% w/v</b></span><span>Needs <b id="c-btl">1</b><span id="c-btl-t"> × 100 ml bottle</span></span></div>
+</div>
+</section>
+<section class="card rv" id="prep">
+<h2><span class="ic">⚗️</span>Preparation procedure</h2>
+<div class="skit-wrap">
+<svg class="prep" id="prep-svg" data-s="1" viewBox="0 0 340 214" role="img" aria-labelledby="prep-cap">
+<defs><linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9822b"/><stop offset="1" stop-color="#8a3410"/></linearGradient>
+<clipPath id="bk"><path d="M128 112 L128 194 Q128 200 134 200 L182 200 Q188 200 188 194 L188 112 Z"/></clipPath>
+<clipPath id="cy"><rect x="219" y="66" width="18" height="134"/></clipPath>
+<clipPath id="bt"><path d="M285 126 C273 132 270 140 270 150 L270 196 Q270 200 274 200 L316 200 Q320 200 320 196 L320 150 C320 140 317 132 305 126 Z"/></clipPath></defs>
+<line x1="4" y1="201" x2="336" y2="201" class="bench"/>
+<!-- balance -->
+<g class="bal"><rect x="18" y="178" width="84" height="22" rx="4" class="app"/><rect x="38" y="184" width="44" height="11" rx="2" class="disp"/><text x="60" y="192.5" text-anchor="middle" class="read" id="prep-read">1.00 g</text>
+<line x1="60" y1="178" x2="60" y2="168" class="app-l"/><ellipse cx="60" cy="167" rx="32" ry="4" class="app"/>
+<path class="powder" d="M44 165 Q60 150 76 165 Z"/></g>
+<text x="60" y="214" text-anchor="middle" class="tag-s">Balance</text>
+<!-- beaker -->
+<g clip-path="url(#bk)"><rect class="water" x="126" y="128" width="64" height="74"/></g>
+<g class="fall"><circle cx="150" cy="92" r="2"/><circle cx="158" cy="86" r="1.6"/><circle cx="154" cy="98" r="1.8"/><circle cx="162" cy="94" r="1.4"/></g>
+<line class="rod" x1="168" y1="84" x2="150" y2="192"/>
+<path d="M124 108 L128 112 L128 194 Q128 200 134 200 L182 200 Q188 200 188 194 L188 112 L192 108" class="glass"/>
+<path d="M128 140h8M128 160h8M128 180h8" class="grad"/>
+<text x="158" y="214" text-anchor="middle" class="tag-s">Beaker</text>
+<!-- measuring cylinder -->
+<g clip-path="url(#cy)"><rect class="cyl" x="219" y="82" width="18" height="118"/></g>
+<path d="M216 62 L219 66 L219 200 L237 200 L237 66 L240 62" class="glass"/><path d="M210 200 h36" class="glass"/>
+<path d="M219 82h6M219 106h4M219 129h6M219 153h4M219 176h6" class="grad"/>
+<text x="243" y="85" class="mark" id="prep-mark">100 ml</text>
+<text x="228" y="214" text-anchor="middle" class="tag-s">Cylinder</text>
+<path class="pour1" d="M190 108 Q206 76 222 70" />
+<path class="pour2" d="M240 64 Q268 70 292 120"/>
+<!-- amber bottle -->
+<rect x="287" y="106" width="16" height="14" rx="2" class="cap"/>
+<g clip-path="url(#bt)"><rect class="bfill" x="268" y="134" width="56" height="68"/></g>
+<path d="M287 120 L303 120 L303 126 C315 132 320 140 320 150 L320 196 Q320 200 316 200 L274 200 Q270 200 270 196 L270 150 C270 140 275 132 287 126 Z" class="bottle"/>
+<g class="lab"><rect x="274" y="152" width="42" height="30" rx="2"/><text x="295" y="164" text-anchor="middle">IODOCALM</text><text x="295" y="174" text-anchor="middle" class="lab-s">Iodine Gargle</text></g>
+<text x="295" y="214" text-anchor="middle" class="tag-s">Amber bottle</text>
+</svg>
+<div class="skit-ui">
+<div class="skit-cap" id="prep-cap" aria-live="polite"><b id="prep-n">1 / 6</b><span id="prep-t"></span></div>
+<div class="skit-ctl">
+<button class="ghost" id="prep-prev" type="button" aria-label="Previous step">‹</button>
+<button class="ghost" id="prep-play" type="button">Pause</button>
+<button class="ghost" id="prep-next" type="button" aria-label="Next step">›</button>
+</div>
+<div class="skit-dots" id="prep-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+<ol class="prep-list" id="prep-list"></ol>
 </section>
 <section class="card rv" id="use">
 <h2><span class="ic">🎯</span>Use</h2>
@@ -567,22 +704,51 @@ if(!reduce)hd.addEventListener("pointermove",function(e){var r=hd.getBoundingCli
 if(!reduce)addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#stage"))return;var r=document.createElement("span");r.className="ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",function(){r.remove()})},{passive:true});
 
 
-/* gargle animation steps */
-(function(){
-var sk=document.getElementById("skit");if(!sk)return;
-var steps=["Take the measured dose into your mouth.","Tilt your head back and gargle for about 30 seconds. Breathing out makes it bubble over the throat.","The iodine reaches the throat and tonsils and acts on the germs there.","Spit it all out. Do not swallow."],
-dur=[3200,4200,4200,3200],
-n=document.getElementById("skit-n"),tx=document.getElementById("skit-t"),dots=[].slice.call(document.querySelectorAll("#skit-dots i")),
-play=document.getElementById("skit-play"),s=0,timer=null,playing=true,inview=false;
-function show(i){s=(i+4)%4;sk.setAttribute("data-s",s+1);n.textContent=(s+1)+" / 4";tx.textContent=steps[s];dots.forEach(function(d,k){d.classList.toggle("on",k<=s)});sched()}
-function sched(){clearTimeout(timer);if(playing&&inview)timer=setTimeout(function(){show(s+1)},dur[s])}
-play.textContent=playing?"Pause":"Play";
-play.addEventListener("click",function(){playing=!playing;play.textContent=playing?"Pause":"Play";sched()});
-document.getElementById("skit-next").addEventListener("click",function(){show(s+1)});
-document.getElementById("skit-prev").addEventListener("click",function(){show(s-1)});
-if("IntersectionObserver" in window)new IntersectionObserver(function(es){inview=es[0].isIntersecting;sched()},{threshold:.3}).observe(sk);else inview=true;
-show(0);
-})();
+/* step-by-step animations (gargle + preparation) */
+function stepper(id,svg,steps,dur,onShow){
+  var sk=document.getElementById(svg);if(!sk)return null;
+  var N=steps.length,n=document.getElementById(id+"-n"),tx=document.getElementById(id+"-t"),dots=[].slice.call(document.querySelectorAll("#"+id+"-dots i")),
+  play=document.getElementById(id+"-play"),s=0,timer=null,playing=true,inview=false;
+  function txt(k){return typeof steps[k]==="function"?steps[k]():steps[k]}
+  function show(i){s=(i+N)%N;sk.setAttribute("data-s",s+1);n.textContent=(s+1)+" / "+N;tx.textContent=txt(s);dots.forEach(function(d,k){d.classList.toggle("on",k<=s)});if(onShow)onShow(s);sched()}
+  function sched(){clearTimeout(timer);if(playing&&inview)timer=setTimeout(function(){show(s+1)},dur[s])}
+  play.textContent="Pause";
+  play.addEventListener("click",function(){playing=!playing;play.textContent=playing?"Pause":"Play";sched()});
+  document.getElementById(id+"-next").addEventListener("click",function(){show(s+1)});
+  document.getElementById(id+"-prev").addEventListener("click",function(){show(s-1)});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){inview=es[0].isIntersecting;sched()},{threshold:.3}).observe(sk);else inview=true;
+  show(0);
+  return {refresh:function(){tx.textContent=txt(s);if(onShow)onShow(s)},txt:txt,N:N};
+}
+stepper("skit","skit",["Take the measured dose into your mouth.","Tilt your head back and gargle for about 30 seconds. Breathing out makes it bubble over the throat.","The iodine reaches the throat and tonsils and acts on the germs there.","Spit it all out. Do not swallow."],[3200,4200,4200,3200]);
+
+/* formula calculator, linked to the preparation steps */
+var V=100,fmt=function(x){return (Math.round(x*100)/100).toFixed(2)},
+pvpEl=document.getElementById("c-pvp"),volEl=document.getElementById("c-vol"),work=document.getElementById("c-work"),btl=document.getElementById("c-btl"),
+inp=document.getElementById("calc-v"),pills=[].slice.call(document.querySelectorAll(".calc-pick .pill")),read=document.getElementById("prep-read");
+function g(){return fmt(V/100)}
+function wv(){return Math.round(V*.7)}
+var prepSteps=[
+ function(){return "Weigh "+g()+" g of povidone-iodine on a balance."},
+ function(){return "Take about "+wv()+" ml of purified water (around 70% of the batch) in a beaker."},
+ function(){return "Add the povidone-iodine slowly while stirring with a glass rod until it dissolves completely."},
+ function(){return "Pour into a measuring cylinder and make up to "+V+" ml with purified water. Mix well."},
+ function(){return "Fill into clean amber bottles to protect it from light, and close them tightly."},
+ function(){return "Label each bottle: name, strength, batch, dates and “Not to be swallowed in large amounts”."}];
+var list=document.getElementById("prep-list"),items=prepSteps.map(function(){var li=document.createElement("li");list.appendChild(li);return li});
+function fillList(cur){items.forEach(function(li,k){li.textContent=prepSteps[k]();li.classList.toggle("cur",k===cur)})}
+var prep=stepper("prep","prep-svg",prepSteps,[3000,3000,3600,3400,3200,3200],function(s){fillList(s)});
+function calc(v,from){v=Math.max(10,Math.min(5000,Math.round(+v||0)));if(!v)return;V=v;
+  pvpEl.textContent=g();volEl.textContent=V;work.textContent="1 g × ("+V+" ml ÷ 100 ml) = "+g()+" g";
+  var b=Math.ceil(V/100);btl.textContent=b;document.getElementById("c-btl-t").textContent=(b===1?" × 100 ml bottle":" × 100 ml bottles")+(V%100?(b===1?" (part-filled)":" (last one part-filled)"):"");document.getElementById("prep-mark").textContent=V+" ml";
+  read.textContent=g()+" g";if(from!=="input")inp.value=V;
+  pills.forEach(function(p){p.classList.toggle("on",+p.dataset.v===V)});
+  pvpEl.parentNode.classList.remove("bump");void pvpEl.offsetWidth;pvpEl.parentNode.classList.add("bump");
+  if(prep)prep.refresh()}
+pills.forEach(function(p){p.addEventListener("click",function(){calc(p.dataset.v)})});
+inp.addEventListener("input",function(){if(inp.value&&+inp.value>=10)calc(inp.value,"input")});
+inp.addEventListener("change",function(){calc(inp.value)});
+calc(100);
 
 /* back to top */
 var tt2=document.getElementById("totop");
