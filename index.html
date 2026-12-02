@@ -165,6 +165,86 @@ dialog#lbx::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .chrome{filter:none}
 body{background-attachment:scroll}
 }
+/* ---------- gargle animation ---------- */
+.skit-wrap{display:grid;gap:10px}
+.skit{width:100%;max-width:440px;margin:0 auto;display:block;overflow:visible}
+.skit .skin{fill:rgba(216,216,222,.05);stroke:#b9b9c2;stroke-width:1.6;stroke-linejoin:round}
+.skit .ear,.skit .eye{fill:none;stroke:#8d8d98;stroke-width:1.4;stroke-linecap:round}
+.skit .wall{fill:none;stroke:#8d8d98;stroke-width:1.4;stroke-linecap:round}
+.skit .tongue{fill:rgba(200,112,30,.12);stroke:#a37a5c;stroke-width:1.3}
+.skit .tonsil{fill:rgba(200,112,30,.2);stroke:#a37a5c;stroke-width:1}
+.skit .germs g{fill:rgba(170,190,120,.35);stroke:#a6b67a;stroke-width:1;transition:opacity .8s,transform .8s}
+.skit .liq{opacity:0;transition:opacity .7s}
+.skit .glowc{opacity:0;transition:opacity .6s}
+.skit .bub circle{fill:none;stroke:rgba(255,220,180,.8);stroke-width:.8;opacity:0}
+.skit .lbl line{stroke:rgba(216,216,222,.32);stroke-width:.8;stroke-dasharray:2 2}
+.skit .lbl text,.moa text{font-family:var(--text);font-size:11px;font-weight:600;fill:#c4c4cc}
+.moa text.dim{font-weight:500;fill:#8d8d98;font-size:10px}
+.skit .lbl text{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.skit .lq-line,.skit .lq-t{opacity:0;transition:opacity .5s}
+.skit .head{transform-origin:170px 250px;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.skit .cup{transform-box:fill-box;transform-origin:20% 0;transition:transform .8s,opacity .5s}
+.skit .pour,.skit .spit{opacity:0;transition:opacity .4s}
+.skit .pool{transition:rx 1.2s}
+/* step 1: take the dose */
+.skit[data-s="1"] .cup{transform:rotate(-38deg)}
+.skit[data-s="1"] .pour{opacity:1;animation:dash .6s linear infinite}
+.skit[data-s="1"] .l1{opacity:1;transition-delay:.6s}
+/* step 2: tilt back and gargle */
+.skit[data-s="2"] .head,.skit[data-s="3"] .head{transform:rotate(-16deg)}
+.skit[data-s="2"] .lbl text,.skit[data-s="3"] .lbl text{transform:rotate(16deg)}
+.skit[data-s="4"] .lbl text{transform:rotate(-8deg)}
+.skit[data-s="2"] .l2,.skit[data-s="3"] .l2{opacity:1;animation:slosh 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.skit[data-s="2"] .lq-line,.skit[data-s="2"] .lq-t,.skit[data-s="3"] .lq-line,.skit[data-s="3"] .lq-t{opacity:1}
+.skit[data-s="2"] .bub circle{animation:bub 1.1s ease-in infinite}
+.skit[data-s="2"] .bub circle:nth-child(2){animation-delay:.3s}
+.skit[data-s="2"] .bub circle:nth-child(3){animation-delay:.55s}
+.skit[data-s="2"] .bub circle:nth-child(4){animation-delay:.8s}
+.skit[data-s="2"] .cup,.skit[data-s="3"] .cup{opacity:.35}
+.skit[data-s="4"] .cup{opacity:0}
+/* step 3: iodine acts on germs */
+.skit[data-s="3"] .glowc{opacity:1;animation:pulse 1.4s ease-in-out infinite}
+.skit[data-s="3"] .germs g{opacity:0;transform:scale(.2);transition-delay:.5s}
+.skit[data-s="3"] .germs g:nth-child(2){transition-delay:.9s}
+.skit[data-s="3"] .germs g:nth-child(3){transition-delay:1.2s}
+.skit[data-s="3"] .germs g:nth-child(4){transition-delay:1.5s}
+.skit .germs g{transform-box:fill-box;transform-origin:center}
+/* step 4: spit out */
+.skit[data-s="4"] .head{transform:rotate(8deg)}
+.skit[data-s="4"] .germs g{opacity:0}
+.skit[data-s="4"] .spit{opacity:1;animation:dash .5s linear infinite}
+.skit[data-s="4"] .pool{rx:26px}
+@keyframes dash{to{stroke-dashoffset:-11}}
+@keyframes slosh{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.86) scaleX(1.04)}}
+@keyframes bub{0%{opacity:0;transform:translate(0,0)}25%{opacity:1}100%{opacity:0;transform:translate(2px,-26px)}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.skit-ui{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px}
+.skit-cap{min-height:44px}
+.skit-cap b{display:block;font-family:var(--display);font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:500}
+.skit-cap span{color:var(--ink);font-weight:600}
+.skit-ctl{display:flex;gap:6px}
+.skit-ctl .ghost{min-width:40px}
+.skit-dots{grid-column:1/-1;display:flex;gap:6px}
+.skit-dots i{height:3px;flex:1;border-radius:3px;background:var(--line-2);overflow:hidden;position:relative}
+.skit-dots i.on{background:var(--chrome-soft)}
+h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.moa{width:100%;max-width:460px;display:block;margin:0 auto}
+.moa .pvp{fill:none;stroke:#b9b9c2;stroke-width:2;stroke-linecap:round}
+.moa .i-bound circle,.moa .i-free circle{fill:#d98a3a}
+.moa .i-free circle{opacity:0;animation:fly 3.6s linear infinite}
+.moa .i-free circle:nth-child(2){animation-delay:.6s;--ty:-40px;--tx:70px}
+.moa .i-free circle:nth-child(3){animation-delay:1.2s;--ty:0px;--tx:132px}
+.moa .i-free circle:nth-child(4){animation-delay:1.8s;--ty:42px;--tx:74px}
+.moa .i-free circle:nth-child(5){animation-delay:2.4s;--ty:-40px;--tx:70px}
+.moa .i-free circle:nth-child(6){animation-delay:3s;--ty:42px;--tx:74px}
+.moa .i-free circle:nth-child(1){--ty:0px;--tx:132px}
+@keyframes fly{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+.moa .mb{fill:rgba(170,190,120,.25);stroke:#a6b67a;stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:die 3.6s ease-in-out infinite}
+.moa .m2 .mb{animation-delay:.4s}.moa .m3 .mb{animation-delay:.8s}
+@keyframes die{0%,45%{opacity:1;transform:scale(1);stroke-dasharray:none}70%{opacity:.6;transform:scale(.9);stroke-dasharray:3 3}90%{opacity:0;transform:scale(.6)}100%{opacity:0}}
+.acts{margin-top:12px}
+.acts b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.skit .head,.skit .cup{transition:none}}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
 .stage{margin:4px auto 0;width:210px;height:292px}
@@ -218,7 +298,7 @@ body{background-attachment:scroll}
 </header>
 <main class="wrap">
 <nav class="toc" id="toc" aria-label="Sections">
-<a href="#label">Label</a><a href="#composition">Composition</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a><a href="#faq">FAQ</a>
+<a href="#label">Label</a><a href="#composition">Composition</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#works">How it works</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a><a href="#faq">FAQ</a>
 </nav>
 <div class="alert">NOT TO BE SWALLOWED IN LARGE AMOUNTS<span>Gargle and spit out. Keep out of reach of children.</span></div>
 <section class="card rv" id="label">
@@ -291,6 +371,91 @@ body{background-attachment:scroll}
 <div><b id="tlabel">30 s gargle timer</b><span id="tsub" class="note">Tilt head back and gargle until it ends.</span></div>
 <button class="ghost" id="tbtn" type="button">Start</button>
 </div>
+</section>
+<section class="card rv" id="works">
+<h2><span class="ic">🔬</span>How a gargle works</h2>
+<div class="skit-wrap">
+<svg class="skit" id="skit" data-s="1" viewBox="-14 20 354 270" role="img" aria-labelledby="skit-cap">
+<defs>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8701e"/><stop offset="1" stop-color="#7a2a0c"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffb45e" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- basin -->
+<g class="basin"><path d="M262 262 Q295 286 328 262" fill="none" stroke="#5c5c66" stroke-width="2"/><line x1="258" y1="262" x2="332" y2="262" stroke="#5c5c66" stroke-width="2"/><ellipse class="pool" cx="295" cy="266" rx="0" ry="3" fill="url(#lq)"/></g>
+<path class="spit" d="M268 182 Q284 210 292 262" fill="none" stroke="url(#lq)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 7"/>
+<g class="head">
+  <!-- neck + head outline -->
+  <path class="skin" d="M150 288 L151 238 C112 214 96 156 110 106 C124 58 184 40 224 60 C248 72 258 94 256 110 L262 118 L277 141 L263 147 L265 158 L259 164 L258 167 L265 172 L257 180 C259 196 249 206 232 208 C216 210 208 222 205 234 L202 288"/>
+  <path class="ear" d="M150 128 C140 128 138 150 150 152"/>
+  <path class="eye" d="M232 98 q6 -4 12 0"/>
+  <!-- inside: palate, tongue, throat -->
+  <path class="wall" d="M256 160 C238 152 208 151 192 158 C184 162 181 170 183 176"/>
+  <path class="wall uvula" d="M183 176 q-2 8 3 9"/>
+  <path class="tongue" d="M255 176 C246 168 222 166 206 172 C194 178 189 194 191 212 C210 210 232 198 252 184 Z"/>
+  <path class="wall" d="M191 212 C194 236 198 262 200 288"/>
+  <path class="wall throat" d="M178 168 C171 190 171 230 172 288"/>
+  <ellipse class="tonsil" cx="188" cy="183" rx="4" ry="6"/>
+  <!-- germs on the throat wall -->
+  <g class="germs">
+    <g transform="translate(176 196)"><circle r="3.4"/><path d="M0-5v-2M0 5v2M-5 0h-2M5 0h2M-3.5-3.5l-1.4-1.4M3.5 3.5l1.4 1.4M3.5-3.5l1.4-1.4M-3.5 3.5l-1.4 1.4"/></g>
+    <g transform="translate(177 222) rotate(70)"><rect x="-5" y="-2.4" width="10" height="4.8" rx="2.4"/></g>
+    <g transform="translate(190 191)"><circle r="2.6"/><path d="M0-4v-1.6M0 4v1.6M-4 0h-1.6M4 0h1.6"/></g>
+    <g transform="translate(178 176) rotate(-30)"><rect x="-4" y="-2" width="8" height="4" rx="2"/></g>
+  </g>
+  <!-- step 1: dose in mouth -->
+  <ellipse class="liq l1" cx="230" cy="167" rx="18" ry="3.6" fill="url(#lq)"/>
+  <!-- step 2/3: pooled at the back of the throat -->
+  <path class="liq l2" d="M178 170 C186 162 204 163 212 170 C210 182 200 196 190 200 C182 202 176 196 175 186 Z" fill="url(#lq)"/>
+  <circle class="glowc" cx="185" cy="192" r="34" fill="url(#glow)"/>
+  <g class="bub"><circle cx="186" cy="196" r="2"/><circle cx="194" cy="194" r="1.5"/><circle cx="182" cy="199" r="1.3"/><circle cx="198" cy="190" r="1.7"/></g>
+  <!-- labels (stay upright) -->
+  <g class="lbl">
+    <line x1="186" y1="158" x2="98" y2="84"/><text x="96" y="88" text-anchor="end">Soft palate</text>
+    <line x1="184" y1="183" x2="98" y2="122"/><text x="96" y="126" text-anchor="end">Tonsils</text>
+    <line x1="173" y1="232" x2="98" y2="200"/><text x="96" y="204" text-anchor="end">Throat</text>
+    <line x1="222" y1="190" x2="236" y2="226"/><text x="238" y="236">Tongue</text>
+    <line x1="196" y1="178" x2="98" y2="162" class="lq-line"/><text x="96" y="166" text-anchor="end" class="lq-t">Gargle</text>
+  </g>
+</g>
+<!-- cup -->
+<g class="cup"><path d="M282 132 L306 132 L302 168 L286 168 Z" fill="rgba(216,216,222,.08)" stroke="#9a9aa4" stroke-width="1.5"/><path d="M285 150 L303 150 L302 166 L286 166 Z" fill="url(#lq)" opacity=".9"/></g>
+<path class="pour" d="M283 134 Q270 146 262 162" fill="none" stroke="url(#lq)" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/>
+</svg>
+<div class="skit-ui">
+<div class="skit-cap" id="skit-cap" aria-live="polite"><b id="skit-n">1 / 4</b><span id="skit-t"></span></div>
+<div class="skit-ctl">
+<button class="ghost" id="skit-prev" type="button" aria-label="Previous step">‹</button>
+<button class="ghost" id="skit-play" type="button">Pause</button>
+<button class="ghost" id="skit-next" type="button" aria-label="Next step">›</button>
+</div>
+<div class="skit-dots" id="skit-dots"><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+
+<h3 class="sub">What povidone-iodine does to germs</h3>
+<svg class="moa" viewBox="0 0 340 176" role="img" aria-label="Povidone-iodine releases free iodine, which breaks down bacteria, viruses and fungi">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8d8d98"/></marker></defs>
+<!-- polymer carrying iodine -->
+<path class="pvp" d="M14 70 q10 -14 20 0 t20 0 t20 0 t20 0"/>
+<g class="i-bound"><circle cx="24" cy="60" r="3"/><circle cx="44" cy="80" r="3"/><circle cx="64" cy="60" r="3"/><circle cx="84" cy="80" r="3"/></g>
+<text x="54" y="104" text-anchor="middle">PVP–iodine</text><text x="54" y="116" text-anchor="middle" class="dim">carrier complex</text>
+<line x1="104" y1="70" x2="138" y2="70" stroke="#8d8d98" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="121" y="60" text-anchor="middle" class="dim">slowly</text><text x="121" y="88" text-anchor="middle" class="dim">releases</text>
+<!-- travelling free iodine -->
+<g class="i-free"><circle cx="148" cy="70" r="3"/><circle cx="148" cy="70" r="3"/><circle cx="148" cy="70" r="3"/><circle cx="148" cy="70" r="3"/><circle cx="148" cy="70" r="3"/><circle cx="148" cy="70" r="3"/></g>
+<text x="150" y="104" text-anchor="middle">Free iodine</text><text x="150" y="116" text-anchor="middle" class="dim">(I₂)</text>
+<!-- microbes -->
+<g class="mic m1" transform="translate(236 30)"><rect class="mb" x="-16" y="-7" width="32" height="14" rx="7"/><text y="26" text-anchor="middle">Bacteria</text></g>
+<g class="mic m2" transform="translate(296 70)"><g class="mb"><circle r="10"/><path d="M0-13v-4M0 13v4M-13 0h-4M13 0h4M-9-9l-3-3M9 9l3 3M9-9l3-3M-9 9l-3 3"/></g><text y="32" text-anchor="middle">Viruses</text></g>
+<g class="mic m3" transform="translate(236 112)"><g class="mb"><ellipse rx="11" ry="8"/><ellipse cx="13" cy="-6" rx="6" ry="4.5"/></g><text y="26" text-anchor="middle">Fungi</text></g>
+<text x="170" y="168" text-anchor="middle" class="dim">Iodine oxidises the germs' proteins and cell walls, so they break down.</text>
+</svg>
+<ul class="acts">
+<li><b>Antiseptic.</b> Acts against bacteria, viruses and fungi on the surface of the mouth and throat.</li>
+<li><b>Lowers the germ load</b> in the throat, which can ease a mild sore throat.</li>
+<li><b>Cleanses.</b> The gargling action rinses away mucus and debris.</li>
+<li><b>Works locally.</b> It acts where it touches and is then spat out.</li>
+</ul>
 </section>
 <section class="card rv" id="cautions">
 <h2><span class="ic">⚠️</span>Cautions</h2>
@@ -382,6 +547,24 @@ if(!reduce)hd.addEventListener("pointermove",function(e){var r=hd.getBoundingCli
 
 /* water ripple where you tap */
 if(!reduce)addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest("#stage"))return;var r=document.createElement("span");r.className="ripple";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";document.body.appendChild(r);r.addEventListener("animationend",function(){r.remove()})},{passive:true});
+
+
+/* gargle animation steps */
+(function(){
+var sk=document.getElementById("skit");if(!sk)return;
+var steps=["Take the measured dose into your mouth.","Tilt your head back and gargle for about 30 seconds. Breathing out makes it bubble over the throat.","The iodine reaches the throat and tonsils and acts on the germs there.","Spit it all out. Do not swallow."],
+dur=[3200,4200,4200,3200],
+n=document.getElementById("skit-n"),tx=document.getElementById("skit-t"),dots=[].slice.call(document.querySelectorAll("#skit-dots i")),
+play=document.getElementById("skit-play"),s=0,timer=null,playing=!reduce,inview=false;
+function show(i){s=(i+4)%4;sk.setAttribute("data-s",s+1);n.textContent=(s+1)+" / 4";tx.textContent=steps[s];dots.forEach(function(d,k){d.classList.toggle("on",k<=s)});sched()}
+function sched(){clearTimeout(timer);if(playing&&inview)timer=setTimeout(function(){show(s+1)},dur[s])}
+play.textContent=playing?"Pause":"Play";
+play.addEventListener("click",function(){playing=!playing;play.textContent=playing?"Pause":"Play";sched()});
+document.getElementById("skit-next").addEventListener("click",function(){show(s+1)});
+document.getElementById("skit-prev").addEventListener("click",function(){show(s-1)});
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){inview=es[0].isIntersecting;sched()},{threshold:.3}).observe(sk);else inview=true;
+show(0);
+})();
 
 /* toast */
 var toastEl=document.getElementById("toast"),tt;
