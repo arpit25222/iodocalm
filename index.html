@@ -244,14 +244,14 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 @keyframes die{0%,45%{opacity:1;transform:scale(1);stroke-dasharray:none}70%{opacity:.6;transform:scale(.9);stroke-dasharray:3 3}90%{opacity:0;transform:scale(.6)}100%{opacity:0}}
 .acts{margin-top:12px}
 .acts b{color:var(--ink)}
-@media (prefers-reduced-motion:reduce){.skit .head,.skit .cup{transition:none}}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
 .stage{margin:4px auto 0;width:210px;height:292px}
 .spin3d svg.btl{width:116px;height:164px}
 }
 @media (prefers-reduced-motion:reduce){
-*,*::before,*::after{animation:none!important;transition:none!important}
+.chrome,.float,.spin3d,.card h2,footer strong{animation:none!important}
+.card{transition:none!important}
 .js .card.rv{opacity:1;--rv:0deg;--ty:0px}
 .chrome{filter:none}
 .bubbles,.ripple{display:none}
@@ -555,7 +555,7 @@ var sk=document.getElementById("skit");if(!sk)return;
 var steps=["Take the measured dose into your mouth.","Tilt your head back and gargle for about 30 seconds. Breathing out makes it bubble over the throat.","The iodine reaches the throat and tonsils and acts on the germs there.","Spit it all out. Do not swallow."],
 dur=[3200,4200,4200,3200],
 n=document.getElementById("skit-n"),tx=document.getElementById("skit-t"),dots=[].slice.call(document.querySelectorAll("#skit-dots i")),
-play=document.getElementById("skit-play"),s=0,timer=null,playing=!reduce,inview=false;
+play=document.getElementById("skit-play"),s=0,timer=null,playing=true,inview=false;
 function show(i){s=(i+4)%4;sk.setAttribute("data-s",s+1);n.textContent=(s+1)+" / 4";tx.textContent=steps[s];dots.forEach(function(d,k){d.classList.toggle("on",k<=s)});sched()}
 function sched(){clearTimeout(timer);if(playing&&inview)timer=setTimeout(function(){show(s+1)},dur[s])}
 play.textContent=playing?"Pause":"Play";
