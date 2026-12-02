@@ -5,57 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IodoCalm — Iodine Gargle BPC (100 ml) — Product Information</title>
 <meta name="description" content="Product information for Iodine Gargle BPC 100 ml — povidone-iodine gargle. B.Pharmacy practical formulation by Arpit Sharma, LPU.">
-<meta name="theme-color" content="#5a2a0c">
+<meta name="theme-color" content="#7a1f4a">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
---iodine:#7a3410; --iodine-dark:#4a1f08; --amber:#c8701e; --cream:#fbf6ef;
---ink:#1f1a17; --muted:#6b5f57; --line:#e8ddd0; --warn:#b42318; --warn-bg:#fef3f2;
+--iodine:#7a3410; --iodine-dark:#4a1f08; --amber:#c8701e; --cream:#fff8f1;
+--ink:#1f1a17; --muted:#6b5f57; --line:#f0e2d4; --warn:#b42318; --warn-bg:#fef3f2;
+--orange:#ff6b2c; --pink:#f0287f; --violet:#7b3ff2; --teal:#00a896; --sun:#ffb703; --sky:#2f80ed;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
-header{background:linear-gradient(160deg,var(--iodine-dark),var(--iodine) 60%,var(--amber));color:#fff;padding:36px 20px 64px;position:relative;overflow:hidden}
-header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
-.wrap{max-width:720px;margin:0 auto}
-.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px;margin-bottom:14px}
-h1{font-size:30px;line-height:1.15;font-weight:800}
-h1 small{display:block;font-size:16px;font-weight:500;opacity:.85;margin-top:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font-size:13px;background:#fff;color:var(--iodine-dark);padding:5px 12px;border-radius:99px;font-weight:600}
-main{margin-top:-36px;padding:0 16px 40px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(74,31,8,.05)}
-h2{font-size:17px;color:var(--iodine);margin-bottom:10px;display:flex;align-items:center;gap:8px}
-h2 .ic{width:28px;height:28px;border-radius:8px;background:var(--cream);display:grid;place-items:center;font-size:15px}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.55;overflow-x:hidden;
+background:var(--cream);
+background-image:radial-gradient(40vmax 40vmax at 0% 20%,rgba(255,107,44,.16),transparent 70%),radial-gradient(45vmax 45vmax at 100% 45%,rgba(123,63,242,.14),transparent 70%),radial-gradient(40vmax 40vmax at 10% 85%,rgba(0,168,150,.14),transparent 70%),radial-gradient(35vmax 35vmax at 90% 100%,rgba(240,40,127,.13),transparent 70%);
+background-attachment:fixed}
+
+/* scroll progress */
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:50;background:linear-gradient(90deg,var(--sun),var(--orange),var(--pink),var(--violet),var(--teal))}
+
+/* ---------- header ---------- */
+header{color:#fff;padding:40px 20px 84px;position:relative;overflow:hidden;isolation:isolate;
+background:linear-gradient(125deg,#4a1f08,#a3360f 22%,#ff6b2c 40%,#f0287f 60%,#7b3ff2 80%,#3a1c8c);background-size:300% 300%;animation:flow 16s ease-in-out infinite}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px 260px at var(--gx,70%) var(--gy,40%),rgba(255,255,255,.22),transparent 70%);transition:background .2s}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:-1;background:linear-gradient(to bottom,transparent,rgba(255,248,241,.0))}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.55;mix-blend-mode:screen;animation:drift 14s ease-in-out infinite}
+.blob.b1{width:220px;height:220px;right:-70px;top:-70px;background:radial-gradient(circle at 30% 30%,#ffd166,transparent 70%)}
+.blob.b2{width:180px;height:180px;left:-60px;bottom:-40px;background:radial-gradient(circle at 50% 50%,#00f5d4,transparent 70%);animation-delay:-5s}
+.blob.b3{width:120px;height:120px;left:45%;top:-40px;background:radial-gradient(circle at 50% 50%,#ff99c8,transparent 70%);animation-delay:-9s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,25px) scale(1.1)}66%{transform:translate(-15px,10px) scale(.95)}}
+.wrap{max-width:760px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(0,0,0,.12),0 12px 30px rgba(60,0,40,.35)}
+h1 small{display:block;font-size:16px;font-weight:500;opacity:.92;margin-top:8px;letter-spacing:0;text-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;background:#fff;color:#5b1640;padding:6px 13px;border-radius:99px;font-weight:700;box-shadow:0 6px 16px rgba(40,0,30,.25);transition:transform .25s}
+.chip:hover{transform:translateY(-3px) rotate(-2deg)}
+.chip i{font-style:normal;margin-right:4px}
+
+/* 3D bottle stage */
+.stage{width:170px;height:220px;perspective:700px;position:relative;cursor:grab;touch-action:pan-y}
+.stage .halo{position:absolute;inset:10px;border-radius:50%;background:conic-gradient(from 0deg,#ffd166,#ff6b2c,#f0287f,#7b3ff2,#00f5d4,#ffd166);filter:blur(28px);opacity:.6;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float{width:100%;height:100%;transform-style:preserve-3d;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.spin3d{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--bx,0deg)) rotateY(var(--by,-12deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.spin3d svg.btl{position:absolute;inset:0;margin:auto;width:150px;height:212px;filter:drop-shadow(0 18px 18px rgba(30,0,20,.45));transform:translateZ(20px)}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.25) 40%,rgba(255,255,255,.05) 70%);border:1px solid rgba(255,255,255,.5)}
+.bub.u1{width:22px;height:22px;left:-6px;top:30px;transform:translateZ(70px)}
+.bub.u2{width:14px;height:14px;right:0;top:10px;transform:translateZ(50px)}
+.bub.u3{width:30px;height:30px;right:-14px;bottom:44px;transform:translateZ(90px)}
+.bub.u4{width:10px;height:10px;left:14px;bottom:20px;transform:translateZ(-30px)}
+.hint{font-size:11px;text-align:center;opacity:.8;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- main ---------- */
+main{margin-top:-48px;padding:0 16px 40px;position:relative;z-index:2}
+.card{--a:var(--orange);--b:var(--pink);--rx:0deg;--ry:0deg;--ty:0px;--rv:0deg;
+position:relative;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:22px 20px 20px;margin-bottom:16px;overflow:hidden;
+box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 10px 30px -10px color-mix(in srgb,var(--a) 45%,transparent),0 2px 6px rgba(40,10,30,.06);
+transform:perspective(1100px) rotateX(calc(var(--rx) + var(--rv))) rotateY(var(--ry)) translateY(var(--ty));transform-style:preserve-3d;
+transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,box-shadow .3s}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--a),var(--b))}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%)}
+.card.hot{transition:transform .12s ease-out,box-shadow .3s;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 50px -16px color-mix(in srgb,var(--a) 60%,transparent),0 4px 12px rgba(40,10,30,.08)}
+.card.hot::after{opacity:1}
+.js .card.rv{opacity:0;--rv:22deg;--ty:40px}
+.c-label{--a:var(--orange);--b:var(--sun)}
+.c-comp{--a:var(--violet);--b:var(--sky)}
+.c-use{--a:var(--teal);--b:#38d39f}
+.c-how{--a:var(--sky);--b:var(--violet)}
+.c-warn{--a:#e5383b;--b:var(--orange)}
+.c-store{--a:#2a9d8f;--b:var(--sky)}
+.c-batch{--a:var(--pink);--b:var(--violet)}
+h2{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px;color:color-mix(in srgb,var(--a) 70%,#1f1a17)}
+h2 .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 14px -4px color-mix(in srgb,var(--a) 70%,transparent);transform:translateZ(30px) rotate(-6deg);transition:transform .4s}
+.card:hover h2 .ic{transform:translateZ(30px) rotate(6deg) scale(1.08)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:10px 0;border-bottom:1px dashed var(--line);vertical-align:top}
 tr:last-child td{border-bottom:none}
-td:last-child{text-align:right;font-weight:600}
-ol,ul{padding-left:20px}
-li{margin:6px 0}
-.alert{background:var(--warn-bg);border:1.5px solid var(--warn);color:var(--warn);border-radius:14px;padding:16px 18px;font-weight:800;text-align:center;letter-spacing:.02em;margin-bottom:14px}
+td:last-child{text-align:right;font-weight:700;color:color-mix(in srgb,var(--a) 75%,#1f1a17)}
+ol,ul{padding-left:0;list-style:none}
+li{margin:8px 0;position:relative;padding-left:38px;min-height:26px}
+ol{counter-reset:s}
+ol li{counter-increment:s}
+ol li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 4px 10px -3px color-mix(in srgb,var(--a) 70%,transparent)}
+ul li::before{content:"";position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,var(--a),var(--b))}
+.alert{position:relative;background:linear-gradient(#fff5f3,#fff5f3) padding-box,linear-gradient(90deg,#e5383b,var(--orange),var(--pink),#e5383b) border-box;background-size:auto,300% 100%;border:2.5px solid transparent;color:var(--warn);border-radius:18px;padding:16px 18px;font-weight:900;text-align:center;letter-spacing:.02em;margin-bottom:16px;box-shadow:0 14px 30px -14px rgba(229,56,59,.6);animation:bord 6s linear infinite}
+@keyframes bord{to{background-position:0 0,300% 0}}
 .alert span{display:block;font-weight:500;font-size:14px;color:#7a271a;margin-top:4px;letter-spacing:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{background:var(--cream);border-radius:12px;padding:12px}
-.box b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.box span{font-size:15px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:800px}
+.box{--h:var(--pink);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,color-mix(in srgb,var(--h) 16%,#fff),color-mix(in srgb,var(--h) 6%,#fff));border:1px solid color-mix(in srgb,var(--h) 25%,#fff);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.box:hover{transform:translateZ(24px) translateY(-3px) rotateX(6deg);box-shadow:0 14px 24px -12px color-mix(in srgb,var(--h) 70%,transparent)}
+.box:nth-child(1){--h:var(--orange)}.box:nth-child(2){--h:var(--pink)}.box:nth-child(3){--h:var(--violet)}.box:nth-child(4){--h:var(--sky)}.box:nth-child(5){--h:var(--teal)}.box:nth-child(6){--h:var(--sun)}
+.box b{display:block;font-size:12px;color:color-mix(in srgb,var(--h) 55%,#3a302a);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.box span{font-size:15px;font-weight:700}
 .note{font-size:13px;color:var(--muted)}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 20px 40px}
-footer strong{color:var(--ink)}
+#lw{box-shadow:0 18px 30px -18px rgba(122,52,16,.6);transform:translateZ(20px)}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 20px 44px}
+footer strong{background:linear-gradient(90deg,var(--orange),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:560px){
+.hero{grid-template-columns:1fr}
+.stage{margin:4px auto 0;width:150px;height:200px}
+.spin3d svg.btl{width:132px;height:188px}
+header{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.js .card.rv{opacity:1;--rv:0deg;--ty:0px}
+}
 #lbl{width:186mm;height:66mm;font-family:Arial,sans-serif;color:#2b1607;transform-origin:0 0;line-height:normal}#lbl *{box-sizing:border-box;margin:0;padding:0}#lbl .l{border:1px solid #e0cdb8;width:186mm;height:66mm;display:grid;grid-template-columns:62mm 62mm 62mm}#lbl .side{background:#f2c48f;padding:3.2mm 3.6mm;font-size:2.15mm;line-height:1.35;text-transform:uppercase;letter-spacing:.05mm}#lbl .side b{font-weight:800}#lbl .side p{margin-bottom:2mm}#lbl .side h4{font-size:2.6mm;font-weight:800;letter-spacing:.15mm;margin-bottom:.6mm}#lbl .side .n{text-transform:none;font-size:2.3mm}#lbl .ctr{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3mm 3mm 2.6mm;text-align:center}#lbl .co{font-size:2.9mm;letter-spacing:.6mm;border-bottom:.3mm solid #2b1607;padding-bottom:1.2mm;width:42mm}#lbl .br{font-family:"DejaVu Serif",Georgia,serif;color:#b42318;font-size:7.4mm;letter-spacing:.5mm;line-height:1}#lbl .bottle{width:20mm;height:28mm}#lbl .pt{font-family:"DejaVu Serif",Georgia,serif;color:#b42318;font-size:4.6mm;letter-spacing:.3mm;line-height:1.05}#lbl .pt small{display:block;font-size:2.5mm;color:#7a3410;letter-spacing:.4mm;margin-top:.6mm;font-family:"DejaVu Sans",Arial,sans-serif}#lbl .tg{font-size:2.5mm;letter-spacing:.5mm}#lbl .right{background:#f2c48f;padding:2.4mm 2.4mm 2mm;display:flex;flex-direction:column}#lbl .lc{background:#fff;padding:2.2mm 2.6mm;flex:1;display:flex;flex-direction:column}#lbl .lc h3{font-size:2.55mm;font-weight:800;letter-spacing:.15mm;line-height:1.3}#lbl table{width:100%;border-collapse:collapse;font-size:2.2mm;margin-top:1mm}#lbl th{text-align:left;font-size:2.2mm;border-bottom:.3mm solid #2b1607;padding:.4mm 0}#lbl th+th,#lbl td+td{text-align:right}#lbl td{padding:.35mm 0}#lbl tr:last-child td{border-bottom:.3mm solid #2b1607;padding-bottom:.8mm}#lbl .sc{display:flex;align-items:center;gap:2.5mm;margin-top:1.6mm}#lbl .sc svg{width:17mm;height:17mm;display:block}#lbl .sc p{font-size:2.5mm;font-weight:800;letter-spacing:.2mm;line-height:1.3}#lbl .sc p span{display:block;font-weight:400;font-size:1.9mm;letter-spacing:0}#lbl .meta{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 2mm;margin-top:1.6mm;font-size:1.75mm;font-weight:800;text-transform:uppercase}#lbl .meta i{display:block;font-style:normal;background:#fff;font-weight:600;font-size:1.95mm;padding:.35mm 1mm;margin-top:.3mm}</style>
 </head>
 <body>
-<header>
-<div class="wrap">
+<div id="prog"></div>
+<header id="top">
+<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+<div class="wrap hero">
+<div>
 <div class="tag">A.S. Pharma Labs</div>
 <h1>IodoCalm<small>Iodine Gargle BPC · Povidone-Iodine · 100 ml</small></h1>
 <div class="chips">
-<span class="chip">For external use (gargle)</span>
-<span class="chip">Throat infections</span>
+<span class="chip"><i>💧</i>For external use (gargle)</span>
+<span class="chip"><i>🫁</i>Throat infections</span>
+</div>
+</div>
+<div>
+<div class="stage" id="stage" aria-hidden="true">
+<div class="halo"></div>
+<div class="float"><div class="spin3d" id="spin">
+<span class="bub u4"></span>
+<svg class="btl" viewBox="0 0 120 170">
+<defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#5a2208"/><stop offset=".35" stop-color="#b85a1c"/><stop offset=".6" stop-color="#8a3c10"/><stop offset="1" stop-color="#4a1a06"/></linearGradient>
+<linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#dfe6ea"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c3c9"/></linearGradient></defs>
+<rect x="42" y="8" width="36" height="24" rx="4" fill="url(#hc)"/>
+<g stroke="#9aa6ad" stroke-width="1.2" opacity=".7"><line x1="47" y1="10" x2="47" y2="30"/><line x1="53" y1="10" x2="53" y2="30"/><line x1="59" y1="10" x2="59" y2="30"/><line x1="65" y1="10" x2="65" y2="30"/><line x1="71" y1="10" x2="71" y2="30"/></g>
+<path d="M46 32h28v10c0 6 26 12 26 30v82c0 6-4 9-9 9H29c-5 0-9-3-9-9V72c0-18 26-24 26-30z" fill="url(#hg)"/>
+<path d="M30 76c0-10 10-16 16-20" stroke="#fff" stroke-width="4" fill="none" opacity=".3" stroke-linecap="round"/>
+<rect x="28" y="88" width="64" height="48" rx="4" fill="#fff"/>
+<circle cx="60" cy="104" r="9" fill="#d92d20"/><rect x="57" y="98" width="6" height="12" fill="#fff"/><rect x="54" y="101" width="12" height="6" fill="#fff"/>
+<rect x="38" y="119" width="44" height="3" rx="1.5" fill="#a8501a"/><rect x="44" y="126" width="32" height="2.5" rx="1.2" fill="#d6b79c"/>
+<rect x="32" y="74" width="5" height="70" rx="2.5" fill="#fff" opacity=".22"/>
+</svg>
+<span class="bub u1"></span><span class="bub u2"></span><span class="bub u3"></span>
+</div></div>
+</div>
+<div class="hint">Drag to turn</div>
 </div>
 </div>
 </header>
 <main class="wrap">
 <div class="alert">NOT TO BE SWALLOWED IN LARGE AMOUNTS<span>Gargle and spit out. Keep out of reach of children.</span></div>
-<section class="card">
+<section class="card rv c-label">
 <h2><span class="ic">🏷️</span>Product label</h2>
 <div id="lw" style="overflow:hidden;border-radius:8px"><div id="lbl"><div class="l"><div class="side">
 <p><b>Use as directed:</b> gargle with the advised quantity, then spit out. Do not swallow.</p>
@@ -96,21 +196,21 @@ footer strong{color:var(--ink)}
 <div>Lic. No.<i>LPU/PH-LAB/107</i></div><div>Net Vol.<i>100 ml</i></div>
 </div>
 </div></div></div></div></div>
-<p class="note" style="margin-top:8px">Wrap-around label for the 100 ml bottle. </p>
+<p class="note" style="margin-top:10px">Wrap-around label for the 100 ml bottle. </p>
 </section>
-<section class="card">
+<section class="card rv c-comp">
 <h2><span class="ic">🧪</span>Composition</h2>
 <table>
-<tr><td colspan="2" class="note" style="text-align:left;font-weight:400">Each 10 ml contains:</td></tr>
+<tr><td colspan="2" class="note" style="text-align:left;font-weight:400;color:var(--muted)">Each 10 ml contains:</td></tr>
 <tr><td>Povidone-Iodine</td><td>1 g</td></tr>
 <tr><td>Purified water</td><td>q.s. to 100 ml</td></tr>
 </table>
 </section>
-<section class="card">
+<section class="card rv c-use">
 <h2><span class="ic">🎯</span>Use</h2>
 <p>For mild throat infections; helps prevent throat infections. Povidone-iodine slowly releases free iodine, which acts as a broad-spectrum antiseptic against bacteria, viruses and fungi in the mouth and throat.</p>
 </section>
-<section class="card">
+<section class="card rv c-how">
 <h2><span class="ic">📋</span>How to use</h2>
 <ol>
 <li>Use only as directed by a physician or pharmacist (including any dilution).</li>
@@ -120,7 +220,7 @@ footer strong{color:var(--ink)}
 <li>Avoid eating or drinking for a short while afterwards.</li>
 </ol>
 </section>
-<section class="card">
+<section class="card rv c-warn">
 <h2><span class="ic">⚠️</span>Cautions</h2>
 <ul>
 <li>Do not use if allergic or sensitive to iodine or povidone-iodine.</li>
@@ -130,11 +230,11 @@ footer strong{color:var(--ink)}
 <li>May stain clothing and fabrics.</li>
 </ul>
 </section>
-<section class="card">
+<section class="card rv c-store">
 <h2><span class="ic">📦</span>Storage</h2>
 <p>Store in a cool place. Preserve in a well-closed container, protected from light.</p>
 </section>
-<section class="card">
+<section class="card rv c-batch">
 <h2><span class="ic">🏷️</span>Batch details</h2>
 <div class="grid">
 <div class="box"><b>Batch no.</b><span>IG-2611-01</span></div>
@@ -150,6 +250,60 @@ footer strong{color:var(--ink)}
 <footer>
 <p><strong>Student practical formulation</strong> — prepared for B.Pharmacy lab coursework. Not a commercial product and not for sale.</p>
 </footer>
-<script>function f(){var w=document.getElementById("lw"),l=document.getElementById("lbl"),k=w.clientWidth/l.offsetWidth;l.style.transform="scale("+k+")";w.style.height=l.offsetHeight*k+"px"}addEventListener("resize",f);f()</script>
+<script>
+function f(){var w=document.getElementById("lw"),l=document.getElementById("lbl"),k=w.clientWidth/l.offsetWidth;l.style.transform="scale("+k+")";w.style.height=l.offsetHeight*k+"px"}addEventListener("resize",f);f();
+(function(){
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,
+    fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* scroll progress */
+var prog=document.getElementById("prog");
+function sp(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;prog.style.transform="scaleX("+(m>0?h.scrollTop/m:0)+")"}
+addEventListener("scroll",sp,{passive:true});sp();
+
+/* reveal cards as they scroll in */
+var cards=document.querySelectorAll(".card.rv");
+if("IntersectionObserver" in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("rv");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  cards.forEach(function(c){io.observe(c)});
+}else cards.forEach(function(c){c.classList.remove("rv")});
+
+/* 3D tilt + glare on cards */
+if(fine&&!reduce){
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove",function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,amt=c.classList.contains("c-label")?4:6;
+      c.classList.add("hot");
+      c.style.setProperty("--ry",((x-.5)*amt*2).toFixed(2)+"deg");
+      c.style.setProperty("--rx",((.5-y)*amt*2).toFixed(2)+"deg");
+      c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+    });
+    c.addEventListener("pointerleave",function(){c.classList.remove("hot");c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")});
+  });
+}
+
+/* hero: spotlight follows pointer, bottle turns in 3D */
+var hd=document.getElementById("top"),spin=document.getElementById("spin"),stage=document.getElementById("stage");
+var ry=-12,rx=0,drag=null;
+function setB(){spin.style.setProperty("--by",ry+"deg");spin.style.setProperty("--bx",rx+"deg")}
+if(!reduce){
+  hd.addEventListener("pointermove",function(e){
+    var r=hd.getBoundingClientRect();
+    hd.style.setProperty("--gx",(e.clientX-r.left)+"px");hd.style.setProperty("--gy",(e.clientY-r.top)+"px");
+    if(!drag&&fine){var s=stage.getBoundingClientRect();
+      ry=Math.max(-40,Math.min(40,(e.clientX-(s.left+s.width/2))/8));
+      rx=Math.max(-20,Math.min(20,-(e.clientY-(s.top+s.height/2))/10));setB()}
+  });
+  hd.addEventListener("pointerleave",function(){if(!drag){ry=-12;rx=0;setB()}});
+}
+stage.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,ry:ry,rx:rx};stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing";spin.style.transition="none"});
+stage.addEventListener("pointermove",function(e){if(!drag)return;ry=drag.ry+(e.clientX-drag.x)*.8;rx=Math.max(-35,Math.min(35,drag.rx-(e.clientY-drag.y)*.4));setB()});
+function end(){if(!drag)return;drag=null;stage.style.cursor="";ry=((ry%360)+540)%360-180;setB();requestAnimationFrame(function(){spin.style.transition=""})}
+stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+
+/* gentle idle turn on touch devices */
+if(!fine&&!reduce){var t0=performance.now();(function loop(t){if(!drag){ry=Math.sin((t-t0)/1800)*28;spin.style.transition="none";setB()}requestAnimationFrame(loop)})(t0)}
+})();
+</script>
 </body>
 </html>
