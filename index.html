@@ -130,6 +130,14 @@ dialog#lbx::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .lbx-tip{font-size:12px;color:var(--muted);margin-top:8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1b1b22;border:1px solid var(--line-2);color:var(--ink);font-size:13px;font-weight:600;padding:8px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.faq{display:grid;gap:8px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg-2);transition:border-color .2s,background .2s}
+.faq details[open]{border-color:var(--line-2);background:#121218}
+.faq summary{list-style:none;cursor:pointer;padding:13px 44px 13px 15px;position:relative;font-weight:700;color:var(--ink);font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--silver);border-bottom:2px solid var(--silver);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 15px 14px;font-size:15px}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
 .stage{margin:8px auto 0;width:160px;height:222px}
@@ -179,7 +187,7 @@ dialog#lbx::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 </header>
 <main class="wrap">
 <nav class="toc" id="toc" aria-label="Sections">
-<a href="#label">Label</a><a href="#composition">Composition</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a>
+<a href="#label">Label</a><a href="#composition">Composition</a><a href="#use">Use</a><a href="#how">How to use</a><a href="#cautions">Cautions</a><a href="#storage">Storage</a><a href="#batch">Batch</a><a href="#faq">FAQ</a>
 </nav>
 <div class="alert">NOT TO BE SWALLOWED IN LARGE AMOUNTS<span>Gargle and spit out. Keep out of reach of children.</span></div>
 <section class="card rv" id="label">
@@ -279,6 +287,22 @@ dialog#lbx::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 <div class="box"><b>Net volume</b><span>100 ml</span></div>
 </div>
 <p class="note" style="margin-top:12px"><b style="color:var(--ink);font-weight:700">Manufactured by:</b> Arpit Sharma, Pharmaceutics Lab, School of Pharmaceutical Sciences, Lovely Professional University, Phagwara, Punjab.</p>
+</section>
+<section class="card rv" id="faq">
+<h2><span class="ic">❓</span>General questions about gargles</h2>
+<div class="faq">
+<details><summary>What is a gargle?</summary><p>A gargle is a liquid used to rinse and treat the throat. You hold it at the back of the throat with your head tilted back, bubble air through it, and then spit it out. It is not meant to be swallowed.</p></details>
+<details><summary>How is a gargle different from a mouthwash?</summary><p>A gargle is aimed at the throat, while a mouthwash is aimed at the mouth, teeth and gums. Both are spat out after use.</p></details>
+<details><summary>How does povidone-iodine work?</summary><p>Povidone-iodine slowly releases free iodine, which damages the proteins and cell walls of germs. This makes it active against many bacteria, viruses and fungi in the mouth and throat.</p></details>
+<details><summary>Should I dilute it before use?</summary><p>Use it only as your doctor or pharmacist directs, including whether and how much to dilute it with water.</p></details>
+<details><summary>How often and for how long can I use it?</summary><p>Follow the directions you were given. Gargles like this are usually used for a few days. Do not use it for long periods or very often unless a doctor advises it.</p></details>
+<details><summary>What if I swallow some by mistake?</summary><p>A small accidental amount is unlikely to cause harm, but do not swallow it on purpose. If a large amount is swallowed, or a child swallows it, contact a doctor or poison centre straight away.</p></details>
+<details><summary>Can children use it?</summary><p>Only children who can gargle and spit out reliably, and only if a doctor advises it. Keep the bottle out of reach of children.</p></details>
+<details><summary>Will it stain my teeth or clothes?</summary><p>It can leave a temporary brown colour in the mouth, which fades after rinsing with water. It can stain fabrics, so avoid spills; fresh stains usually wash out with soap and water.</p></details>
+<details><summary>Is a salt-water gargle the same thing?</summary><p>No. Warm salt water can soothe a sore throat, but it is not an antiseptic. A povidone-iodine gargle also acts against germs.</p></details>
+<details><summary>When should I see a doctor?</summary><p>See a doctor if your sore throat lasts more than a few days, or if you have a high fever, difficulty swallowing or breathing, swelling, a rash, or white patches in the throat.</p></details>
+</div>
+<p class="note" style="margin-top:12px">General information only. Always follow the advice of your doctor or pharmacist.</p>
 </section>
 </main>
 <dialog id="lbx" aria-label="Product label, enlarged">
