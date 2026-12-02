@@ -5,50 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IodoCalm — Iodine Gargle BPC (100 ml) — Product Information</title>
 <meta name="description" content="Product information for Iodine Gargle BPC 100 ml — povidone-iodine gargle. B.Pharmacy practical formulation by Arpit Sharma, LPU.">
-<meta name="theme-color" content="#4a1f08">
+<meta name="theme-color" content="#000000">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 :root{
---iodine:#7a3410; --iodine-dark:#4a1f08; --amber:#c8701e; --cream:#faf7f2;
---ink:#1f1a17; --muted:#6b5f57; --line:#ece4da; --warn:#b42318; --warn-bg:#fef3f2;
+--iodine:#111111; --iodine-dark:#000000; --amber:#c8701e; --cream:#f3f3f1;
+--ink:#121212; --muted:#5f5f5f; --line:#e2e2e2;
+--chrome:linear-gradient(180deg,#ffffff 0%,#ececec 28%,#9b9b9b 47%,#3a3a3a 50%,#8f8f8f 60%,#f2f2f2 88%,#ffffff 100%);
+--chrome-dark:linear-gradient(180deg,#6e6e6e 0%,#1a1a1a 46%,#000 52%,#3c3c3c 78%,#8a8a8a 100%); --warn:#b42318; --warn-bg:#fef3f2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);background-image:radial-gradient(38vmax 38vmax at 0% 30%,rgba(0,0,0,.06),transparent 70%),radial-gradient(40vmax 40vmax at 100% 70%,rgba(0,0,0,.05),transparent 70%);background-attachment:fixed;color:var(--ink);line-height:1.6;overflow-x:hidden}
 
 #prog{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:50;background:var(--iodine)}
 
 /* ---------- header ---------- */
-header{color:#fff;padding:44px 20px 84px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--iodine-dark),var(--iodine))}
-header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(320px 320px at var(--gx,75%) var(--gy,40%),rgba(255,255,255,.08),transparent 70%)}
+header{color:#fff;padding:44px 20px 84px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(120% 140% at 85% 0%,#2e2e2e,#0b0b0b 55%,#000)}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(320px 320px at var(--gx,75%) var(--gy,40%),rgba(255,255,255,.10),transparent 70%)}
 .wrap{max-width:720px;margin:0 auto}
 .hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
 .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:12px}
-h1{font-size:clamp(32px,6vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
-h1 small{display:block;font-size:15px;font-weight:400;opacity:.8;margin-top:8px;letter-spacing:0}
+h1{font-size:clamp(38px,7.5vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+.chrome{display:inline-block;margin-bottom:.32em;color:transparent;-webkit-background-clip:text;background-clip:text;
+background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%),var(--chrome);background-size:250% 100%,100% 100%;background-position:120% 0,0 0;background-repeat:no-repeat;
+-webkit-box-reflect:below -.12em linear-gradient(transparent 45%,rgba(255,255,255,.28));animation:sheen 5s ease-in-out infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.15))}
+@keyframes sheen{0%,55%{background-position:120% 0,0 0}100%{background-position:-120% 0,0 0}}
+h1 small{display:block;font-size:15px;font-weight:400;margin-top:.35em;letter-spacing:.02em;color:rgba(255,255,255,.62)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.chip{font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-weight:500}
+.chip{font-size:13px;color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);padding:5px 12px;border-radius:99px;font-weight:500}
 
 /* 3D bottle stage */
-.stage{width:150px;height:200px;perspective:700px;position:relative;cursor:grab;touch-action:pan-y}
+.stage{width:180px;height:250px;perspective:700px;position:relative;cursor:grab;touch-action:pan-y}
+.stage::after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);pointer-events:none}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.stage.gl .float{display:none}
+.stage.grabbing{cursor:grabbing}
 .float{width:100%;height:100%;transform-style:preserve-3d;animation:bob 6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.spin3d{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--bx,0deg)) rotateY(var(--by,-12deg));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.spin3d{width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(-12deg)}
 .spin3d svg.btl{position:absolute;inset:0;margin:auto;width:132px;height:188px;filter:drop-shadow(0 16px 16px rgba(0,0,0,.35));transform:translateZ(20px)}
 .hint{font-size:10px;text-align:center;opacity:.55;margin-top:6px;letter-spacing:.12em;text-transform:uppercase}
 
 /* ---------- main ---------- */
 main{margin-top:-44px;padding:0 16px 40px;position:relative;z-index:2}
 .card{--rx:0deg;--ry:0deg;--ty:0px;--rv:0deg;
-position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-bottom:12px;overflow:hidden;
-box-shadow:0 1px 2px rgba(31,26,23,.04);
+position:relative;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.85);border-radius:14px;padding:22px 20px;margin-bottom:12px;overflow:hidden;
+box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px -16px rgba(0,0,0,.25);
 transform:perspective(1200px) rotateX(calc(var(--rx) + var(--rv))) rotateY(var(--ry)) translateY(var(--ty));transform-style:preserve-3d;
 transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,box-shadow .3s}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(122,52,16,.04),transparent 50%)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.7),transparent 50%)}
 .card.hot{transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 18px 36px -20px rgba(31,26,23,.25)}
 .card.hot::after{opacity:1}
 .js .card.rv{opacity:0;--rv:10deg;--ty:24px}
-h2{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--iodine);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--chrome-dark);width:fit-content}
 h2 .ic{display:none}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -70,7 +80,7 @@ ul li::before{content:"";position:absolute;left:8px;top:11px;width:5px;height:5p
 .note{font-size:13px;color:var(--muted)}
 #lw{box-shadow:0 10px 24px -16px rgba(31,26,23,.4);transform:translateZ(16px)}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 20px 44px}
-footer strong{color:var(--ink)}
+footer strong{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--chrome-dark)}
 
 /* ---------- interactive bits ---------- */
 .btn{background:none;font:inherit;font-size:13px;cursor:pointer;transition:background .2s}
@@ -110,7 +120,7 @@ dialog#lbx::backdrop{background:rgba(31,26,23,.6);backdrop-filter:blur(3px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
-.stage{margin:8px auto 0;width:130px;height:176px}
+.stage{margin:8px auto 0;width:160px;height:222px}
 .spin3d svg.btl{width:116px;height:164px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -125,7 +135,7 @@ dialog#lbx::backdrop{background:rgba(31,26,23,.6);backdrop-filter:blur(3px)}
 <div class="wrap hero">
 <div>
 <div class="tag">A.S. Pharma Labs</div>
-<h1>IodoCalm<small>Iodine Gargle BPC · Povidone-Iodine · 100 ml</small></h1>
+<h1><span class="chrome">IodoCalm</span><small>Iodine Gargle BPC · Povidone-Iodine · 100 ml</small></h1>
 <div class="chips">
 <span class="chip">For external use (gargle)</span>
 <span class="chip">Throat infections</span>
@@ -151,7 +161,7 @@ dialog#lbx::backdrop{background:rgba(31,26,23,.6);backdrop-filter:blur(3px)}
 
 </div></div>
 </div>
-<div class="hint">Drag to turn</div>
+<div class="hint">Drag to spin</div>
 </div>
 </div>
 </header>
@@ -299,24 +309,9 @@ if(fine&&!reduce){
   });
 }
 
-/* hero: spotlight follows pointer, bottle turns in 3D */
-var hd=document.getElementById("top"),spin=document.getElementById("spin"),stage=document.getElementById("stage");
-var ry=-12,rx=0,drag=null;
-function setB(){spin.style.setProperty("--by",ry+"deg");spin.style.setProperty("--bx",rx+"deg")}
-if(!reduce){
-  hd.addEventListener("pointermove",function(e){
-    var r=hd.getBoundingClientRect();
-    hd.style.setProperty("--gx",(e.clientX-r.left)+"px");hd.style.setProperty("--gy",(e.clientY-r.top)+"px");
-    if(!drag&&fine){var s=stage.getBoundingClientRect();
-      ry=Math.max(-40,Math.min(40,(e.clientX-(s.left+s.width/2))/8));
-      rx=Math.max(-20,Math.min(20,-(e.clientY-(s.top+s.height/2))/10));setB()}
-  });
-  hd.addEventListener("pointerleave",function(){if(!drag){ry=-12;rx=0;setB()}});
-}
-stage.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,ry:ry,rx:rx};stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing";spin.style.transition="none"});
-stage.addEventListener("pointermove",function(e){if(!drag)return;ry=drag.ry+(e.clientX-drag.x)*.8;rx=Math.max(-35,Math.min(35,drag.rx-(e.clientY-drag.y)*.4));setB()});
-function end(){if(!drag)return;drag=null;stage.style.cursor="";ry=((ry%360)+540)%360-180;setB();requestAnimationFrame(function(){spin.style.transition=""})}
-stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+/* hero spotlight follows pointer */
+var hd=document.getElementById("top");
+if(!reduce)hd.addEventListener("pointermove",function(e){var r=hd.getBoundingClientRect();hd.style.setProperty("--gx",(e.clientX-r.left)+"px");hd.style.setProperty("--gy",(e.clientY-r.top)+"px")});
 
 /* toast */
 var toastEl=document.getElementById("toast"),tt;
@@ -379,8 +374,79 @@ document.getElementById("lw").addEventListener("click",openL);
 document.getElementById("lbxc").addEventListener("click",function(){dlg.close()});
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 
-/* gentle idle turn on touch devices */
-if(!fine&&!reduce){var t0=performance.now();(function loop(t){if(!drag){ry=Math.sin((t-t0)/1800)*28;spin.style.transition="none";setB()}requestAnimationFrame(loop)})(t0)}
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* real 3D bottle (three.js); the SVG stays as a fallback if WebGL is unavailable */
+(function(){
+var stage=document.getElementById("stage");
+if(!window.THREE||!stage)return;
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,T=THREE,renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+stage.appendChild(renderer.domElement);stage.classList.add("gl");
+
+var scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,100);
+cam.position.set(0,1.75,10.2);cam.lookAt(0,1.55,0);
+
+scene.add(new T.HemisphereLight(0xffffff,0x222222,.55));
+var fill=new T.PointLight(0xffffff,.9,30);fill.position.set(-3,2.5,5);scene.add(fill);
+var key=new T.DirectionalLight(0xffffff,1.3);key.position.set(3,5,6);scene.add(key);
+var rim=new T.DirectionalLight(0xffffff,1.1);rim.position.set(-5,3,-4);scene.add(rim);
+
+var g=new T.Group();g.rotation.x=.06;scene.add(g);
+
+/* amber glass body, lathed from a profile */
+var P=[[0,0],[.82,0],[.95,.03],[1,.14],[1,2.02],[.97,2.17],[.88,2.3],[.7,2.42],[.5,2.5],[.43,2.56],[.43,2.74],[.47,2.77],[.47,2.84],[.4,2.86]].map(function(a){return new T.Vector2(a[0],a[1])});
+var glass=new T.MeshPhysicalMaterial({color:new T.Color(0x5a2008).convertSRGBToLinear(),roughness:.18,metalness:0,clearcoat:1,clearcoatRoughness:.03,reflectivity:.6});
+g.add(new T.Mesh(new T.LatheGeometry(P,96),glass));
+
+/* wrap-around label drawn on a canvas */
+var cv=document.createElement("canvas");cv.width=2048;cv.height=480;var x=cv.getContext("2d");
+x.fillStyle="#f2c48f";x.fillRect(0,0,2048,480);
+x.fillStyle="#fff";x.fillRect(560,0,928,480);
+x.fillStyle="#2b1607";x.textAlign="center";x.font="600 30px Arial";x.fillText("A.S. PHARMA LABS",1024,62);
+x.fillRect(860,78,328,3);
+x.fillStyle="#b42318";x.font="88px Georgia, serif";x.fillText("IODOCALM",1024,170);
+x.beginPath();x.arc(1024,252,44,0,7);x.fill();x.fillStyle="#fff";x.fillRect(1012,222,24,60);x.fillRect(994,240,60,24);
+x.fillStyle="#b42318";x.font="56px Georgia, serif";x.fillText("IODINE GARGLE",1024,370);
+x.fillStyle="#7a3410";x.font="28px Arial";x.fillText("BPC  ·  100 ml",1024,412);
+x.fillStyle="#2b1607";x.font="24px Arial";x.fillText("FOR THROAT CARE",1024,452);
+x.textAlign="left";x.font="bold 22px Arial";
+["USE AS DIRECTED","Gargle, then spit out.","","STORE PROPERLY","Cool place, away","from light.","","NOT TO BE SWALLOWED","IN LARGE AMOUNTS"].forEach(function(s,i){x.font=(s===s.toUpperCase()?"bold ":"")+"22px Arial";x.fillText(s,90,80+i*34)});
+x.fillStyle="#fff";x.fillRect(1560,40,420,400);x.fillStyle="#2b1607";x.font="bold 24px Arial";x.fillText("EACH 10 ML CONTAINS",1590,90);
+x.font="22px Arial";x.fillText("Povidone-Iodine     1 g",1590,140);x.fillText("Purified water  q.s. 100 ml",1590,176);
+x.font="bold 20px Arial";x.fillText("BATCH  IG-2611-01",1590,250);x.fillText("MRP  ₹ 85.00",1590,286);x.fillText("EXP  11/2027",1590,322);x.fillText("NET VOL  100 ml",1590,358);
+var tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+var lab=new T.Mesh(new T.CylinderGeometry(1.006,1.006,1.15,96,1,true,-Math.PI*.75,Math.PI*1.5),new T.MeshStandardMaterial({map:tex,roughness:.55,metalness:0}));
+lab.position.y=1.02;g.add(lab);
+
+/* ridged chrome cap */
+var rc=document.createElement("canvas");rc.width=512;rc.height=8;var r=rc.getContext("2d");
+for(var i=0;i<512;i+=8){r.fillStyle="#fff";r.fillRect(i,0,4,8);r.fillStyle="#555";r.fillRect(i+4,0,4,8)}
+var bump=new T.CanvasTexture(rc);bump.wrapS=T.RepeatWrapping;
+var chrome=new T.MeshStandardMaterial({color:0xdadada,metalness:.35,roughness:.28,bumpMap:bump,bumpScale:.03});
+var cap=new T.Mesh(new T.CylinderGeometry(.52,.52,.6,96),[chrome,new T.MeshStandardMaterial({color:0xe6e6e6,metalness:.35,roughness:.3}),chrome]);
+cap.position.y=3.06;g.add(cap);
+
+function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+
+/* spin: auto-rotates, drag to fling, tilts slightly */
+var auto=reduce?0:.7,vel=auto,tilt=.06,drag=null,last=performance.now(),visible=true;
+g.rotation.y=-.4;
+stage.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,t:performance.now()};stage.setPointerCapture(e.pointerId);stage.classList.add("grabbing");vel=0});
+stage.addEventListener("pointermove",function(e){if(!drag)return;var n=performance.now(),dx=e.clientX-drag.x,dt=Math.max(1,n-drag.t)/1000;
+  g.rotation.y+=dx*.012;vel=dx*.012/dt;tilt=Math.max(-.35,Math.min(.4,tilt+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY,t:n}});
+function up(){if(!drag)return;drag=null;stage.classList.remove("grabbing");vel=Math.max(-14,Math.min(14,vel))}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(stage);
+(function loop(n){requestAnimationFrame(loop);var dt=Math.min(.05,(n-last)/1000);last=n;if(!visible)return;
+  if(!drag){vel+=(auto-vel)*Math.min(1,dt*1.6);g.rotation.y+=vel*dt;tilt+=(.06-tilt)*Math.min(1,dt*2)}
+  g.rotation.x=tilt;g.position.y=reduce?0:Math.sin(n/1100)*.06;
+  renderer.render(scene,cam)})(last);
 })();
 </script>
 </body>
