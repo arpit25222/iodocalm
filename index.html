@@ -6,6 +6,14 @@
 <title>IodoCalm — Iodine Gargle BPC (100 ml) — Product Information</title>
 <meta name="description" content="Product information for Iodine Gargle BPC 100 ml — povidone-iodine gargle. B.Pharmacy practical formulation by Arpit Sharma, LPU.">
 <meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070a'/%3E%3Crect x='12' y='4' width='8' height='5' rx='1.5' fill='%23c8c8d0'/%3E%3Cpath d='M12.5 9h7v2.5c0 1.5 5.5 2.5 5.5 6.5V26a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8c0-4 5.5-5 5.5-6.5z' fill='%23a8501a'/%3E%3Crect x='9' y='17' width='14' height='7' rx='1' fill='%23f2c48f'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IodoCalm — Iodine Gargle BPC (100 ml)">
+<meta property="og:description" content="Povidone-iodine throat gargle: how to use it, how it works, cautions and batch details.">
+<meta property="og:url" content="https://arpit25222.github.io/iodocalm/">
+<meta property="og:image" content="https://arpit25222.github.io/iodocalm/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,13 +252,20 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 @keyframes die{0%,45%{opacity:1;transform:scale(1);stroke-dasharray:none}70%{opacity:.6;transform:scale(.9);stroke-dasharray:3 3}90%{opacity:0;transform:scale(.6)}100%{opacity:0}}
 .acts{margin-top:12px}
 .acts b{color:var(--ink)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(20,20,26,.9);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,border-color .2s;box-shadow:0 10px 24px -10px rgba(0,0,0,.9)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--silver)}
+/* intro */
+.intro .tag,.intro h1,.intro .chips,.intro .stage-col{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+.intro h1{animation-delay:.08s}.intro .chips{animation-delay:.18s}.intro .stage-col{animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
 .stage{margin:4px auto 0;width:210px;height:292px}
 .spin3d svg.btl{width:116px;height:164px}
 }
 @media (prefers-reduced-motion:reduce){
-.chrome,.float,.spin3d,.card h2,footer strong{animation:none!important}
+.chrome,.float,.spin3d,.card h2,footer strong,.intro *{animation:none!important}
 .card{transition:none!important}
 .js .card.rv{opacity:1;--rv:0deg;--ty:0px}
 .chrome{filter:none}
@@ -262,7 +277,7 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="water" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="1" seed="4"><animate attributeName="baseFrequency" dur="10s" values="0.006 0.03;0.009 0.045;0.006 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="prog"></div>
 <header id="top">
-<div class="wrap hero">
+<div class="wrap hero intro">
 <div>
 <div class="tag">A.S. Pharma Labs</div>
 <h1><span class="chrome">IodoCalm</span><small>Iodine Gargle BPC · Povidone-Iodine · 100 ml</small></h1>
@@ -272,7 +287,7 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 <button class="chip btn" id="share" type="button">Share ↗</button>
 </div>
 </div>
-<div>
+<div class="stage-col">
 <div class="stage" id="stage" aria-hidden="true">
 <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="float"><div class="spin3d" id="spin">
@@ -505,6 +520,7 @@ h3.sub{font-family:var(--display);font-size:11px;font-weight:500;letter-spacing:
 <div class="lbx-bar"><b>Product label</b><button class="ghost" id="lbxc" type="button">Close</button></div>
 <div class="lbx-body" id="lbxb"></div>
 </dialog>
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer>
 <p><strong>Student practical formulation</strong> — prepared for B.Pharmacy lab coursework. Not a commercial product and not for sale.</p>
@@ -523,7 +539,9 @@ addEventListener("scroll",sp,{passive:true});sp();
 /* reveal cards as they scroll in */
 var cards=document.querySelectorAll(".card.rv");
 if("IntersectionObserver" in window&&!reduce){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove("rv");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove("rv");io.unobserve(e.target)}})},{threshold:[0,.12],rootMargin:"0px 0px -40px 0px"});
+  var sweep=function(){var h=innerHeight;document.querySelectorAll(".card.rv").forEach(function(c){if(c.getBoundingClientRect().top<h){c.classList.remove("rv");io.unobserve(c)}})},st;
+  addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(sweep,120)},{passive:true});addEventListener("hashchange",function(){setTimeout(sweep,400)});
   cards.forEach(function(c){io.observe(c)});
 }else cards.forEach(function(c){c.classList.remove("rv")});
 
@@ -565,6 +583,11 @@ document.getElementById("skit-prev").addEventListener("click",function(){show(s-
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){inview=es[0].isIntersecting;sched()},{threshold:.3}).observe(sk);else inview=true;
 show(0);
 })();
+
+/* back to top */
+var tt2=document.getElementById("totop");
+addEventListener("scroll",function(){tt2.classList.toggle("show",scrollY>innerHeight*1.2)},{passive:true});
+tt2.addEventListener("click",function(){scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
 
 /* toast */
 var toastEl=document.getElementById("toast"),tt;
