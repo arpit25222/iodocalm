@@ -15,8 +15,9 @@
 --bg:#07070a; --bg-2:#0e0e13; --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.065);
 --ink:#e7e7ec; --body:#c4c4cc; --muted:#8d8d98; --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.18);
 --silver:#d8d8de; --iodine:#d8d8de; --warn:#ff6b5e; --warn-bg:rgba(240,68,56,.08);
---chrome:linear-gradient(180deg,#f4f4f6 0%,#dcdce0 28%,#8e8e96 47%,#2c2c32 50%,#7d7d86 60%,#e2e2e6 88%,#f4f4f6 100%);
---chrome-soft:linear-gradient(180deg,#f0f0f3 0%,#c9c9cf 45%,#8a8a93 52%,#d6d6db 100%);
+--chrome:linear-gradient(180deg,#fafafc 0%,#e2e2e7 35%,#b4b4bd 65%,#d2d2d8 100%);
+--chrome-soft:linear-gradient(180deg,#f0f0f3 0%,#c6c6cd 100%);
+--water:linear-gradient(180deg,#f4f4f7 0%,#b3b3bc 22%,#ececf0 45%,#a2a2ac 68%,#e4e4e9 85%,#f4f4f7 100%);
 --display:"Unbounded","Arial Black",system-ui,sans-serif;
 --text:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 color-scheme:dark;
@@ -38,15 +39,17 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 .tag{display:inline-block;font-family:var(--display);font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 h1{font-family:var(--display);font-size:clamp(36px,7.4vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.035em}
 .chrome{display:inline-block;margin-bottom:.32em;color:transparent;-webkit-background-clip:text;background-clip:text;
-background-image:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%),var(--chrome);background-size:250% 100%,100% 100%;background-position:120% 0,0 0;background-repeat:no-repeat;
--webkit-box-reflect:below -.1em linear-gradient(transparent 45%,rgba(255,255,255,.26));animation:sheen 5s ease-in-out infinite}
-@keyframes sheen{0%,55%{background-position:120% 0,0 0}100%{background-position:-120% 0,0 0}}
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='100' viewBox='0 0 240 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a4a54' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%234a4a54' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%234a4a54' stop-opacity='.5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 40 Q60 30 120 40 T240 40 V100 H0Z' fill='url(%23a)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100' viewBox='0 0 180 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232e2e36' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%232e2e36' stop-opacity='.4'/%3E%3Cstop offset='1' stop-color='%232e2e36' stop-opacity='.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 52 Q45 44 90 52 T180 52 V100 H0Z' fill='url(%23b)'/%3E%3C/svg%3E"),var(--chrome);background-size:240px 100%,180px 100%,100% 100%;background-repeat:repeat-x,repeat-x,no-repeat;
+-webkit-box-reflect:below -.1em linear-gradient(transparent 50%,rgba(255,255,255,.2));filter:url(#water);animation:tide 7s linear infinite}
+@keyframes tide{from{background-position:0 0,0 0,0 0}to{background-position:240px 0,-180px 0,0 0}}
+@keyframes flow{from{background-position:0 0}to{background-position:0 -400%}}
 h1 small{display:block;font-family:var(--text);font-size:15px;font-weight:500;margin-top:.35em;letter-spacing:.03em;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chip{font-family:var(--text);font-size:13px;color:var(--ink);background:var(--surface-2);backdrop-filter:blur(6px);border:1px solid var(--line-2);padding:6px 13px;border-radius:99px;font-weight:600}
 
 /* 3D bottle stage */
-.stage{width:180px;height:250px;perspective:700px;position:relative;cursor:grab;touch-action:pan-y}
+.stage{width:230px;height:320px;perspective:700px;position:relative;cursor:grab;touch-action:pan-y}
+.stage::before{content:"";position:absolute;inset:8% 6% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(200,112,30,.16),rgba(200,112,30,.05) 60%,transparent);filter:blur(10px);pointer-events:none}
 .stage::after{content:"";position:absolute;left:18%;right:18%;bottom:4px;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(220,220,235,.2),transparent);pointer-events:none}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .stage.gl .float{display:none}
@@ -68,7 +71,7 @@ transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,box-shadow .3s,bor
 .card.hot{transition:transform .15s ease-out,box-shadow .3s,border-color .3s;border-color:var(--line-2);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 26px 50px -24px rgba(0,0,0,.9)}
 .card.hot::after{opacity:1}
 .js .card.rv{opacity:0;--rv:10deg;--ty:24px}
-h2{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--chrome-soft);width:fit-content}
+h2{font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--water);background-size:100% 400%;animation:flow 14s linear infinite;width:fit-content}
 h2 .ic{display:none}
 p{max-width:65ch}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -92,7 +95,7 @@ ul li::before{content:"";position:absolute;left:8px;top:11px;width:6px;height:6p
 #lw{box-shadow:0 14px 30px -16px rgba(0,0,0,.9);transform:translateZ(16px)}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:10px 20px 44px}
 footer p{margin:0 auto}
-footer strong{font-family:var(--display);font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--chrome-soft)}
+footer strong{font-family:var(--display);font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:var(--water);background-size:100% 400%;animation:flow 14s linear infinite}
 
 /* ---------- interactive bits ---------- */
 .btn{background:var(--surface-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
@@ -140,16 +143,18 @@ dialog#lbx::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
 .faq details p{padding:0 15px 14px;font-size:15px}
 @media (max-width:560px){
 .hero{grid-template-columns:1fr}
-.stage{margin:8px auto 0;width:160px;height:222px}
+.stage{margin:4px auto 0;width:210px;height:292px}
 .spin3d svg.btl{width:116px;height:164px}
 }
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 .js .card.rv{opacity:1;--rv:0deg;--ty:0px}
+.chrome{filter:none}
 }
 .lbl .ctr{background:#fff}.lbl td{color:#2b1607;border-bottom:1px solid #e8ddd0}.lbl td:last-child{font-weight:600}.lbl p{max-width:none}.lbl{width:186mm;height:66mm;font-family:Arial,sans-serif;color:#2b1607;transform-origin:0 0;line-height:normal}.lbl *{box-sizing:border-box;margin:0;padding:0}.lbl .l{border:1px solid #e0cdb8;width:186mm;height:66mm;display:grid;grid-template-columns:62mm 62mm 62mm}.lbl .side{background:#f2c48f;padding:3.2mm 3.6mm;font-size:2.15mm;line-height:1.35;text-transform:uppercase;letter-spacing:.05mm}.lbl .side b{font-weight:800}.lbl .side p{margin-bottom:2mm}.lbl .side h4{font-size:2.6mm;font-weight:800;letter-spacing:.15mm;margin-bottom:.6mm}.lbl .side .n{text-transform:none;font-size:2.3mm}.lbl .ctr{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3mm 3mm 2.6mm;text-align:center}.lbl .co{font-size:2.9mm;letter-spacing:.6mm;border-bottom:.3mm solid #2b1607;padding-bottom:1.2mm;width:42mm}.lbl .br{font-family:"DejaVu Serif",Georgia,serif;color:#b42318;font-size:7.4mm;letter-spacing:.5mm;line-height:1}.lbl .bottle{width:20mm;height:28mm}.lbl .pt{font-family:"DejaVu Serif",Georgia,serif;color:#b42318;font-size:4.6mm;letter-spacing:.3mm;line-height:1.05}.lbl .pt small{display:block;font-size:2.5mm;color:#7a3410;letter-spacing:.4mm;margin-top:.6mm;font-family:"DejaVu Sans",Arial,sans-serif}.lbl .tg{font-size:2.5mm;letter-spacing:.5mm}.lbl .right{background:#f2c48f;padding:2.4mm 2.4mm 2mm;display:flex;flex-direction:column}.lbl .lc{background:#fff;padding:2.2mm 2.6mm;flex:1;display:flex;flex-direction:column}.lbl .lc h3{font-size:2.55mm;font-weight:800;letter-spacing:.15mm;line-height:1.3}.lbl table{width:100%;border-collapse:collapse;font-size:2.2mm;margin-top:1mm}.lbl th{text-align:left;font-size:2.2mm;border-bottom:.3mm solid #2b1607;padding:.4mm 0}.lbl th+th,.lbl td+td{text-align:right}.lbl td{padding:.35mm 0}.lbl tr:last-child td{border-bottom:.3mm solid #2b1607;padding-bottom:.8mm}.lbl .sc{display:flex;align-items:center;gap:2.5mm;margin-top:1.6mm}.lbl .sc svg{width:17mm;height:17mm;display:block}.lbl .sc p{font-size:2.5mm;font-weight:800;letter-spacing:.2mm;line-height:1.3}.lbl .sc p span{display:block;font-weight:400;font-size:1.9mm;letter-spacing:0}.lbl .meta{display:grid;grid-template-columns:1fr 1fr;gap:.8mm 2mm;margin-top:1.6mm;font-size:1.75mm;font-weight:800;text-transform:uppercase}.lbl .meta i{display:block;font-style:normal;background:#fff;font-weight:600;font-size:1.95mm;padding:.35mm 1mm;margin-top:.3mm}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="water" x="-5%" y="-25%" width="110%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="1" seed="4"><animate attributeName="baseFrequency" dur="10s" values="0.006 0.03;0.009 0.045;0.006 0.03" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="prog"></div>
 <header id="top">
 <div class="wrap hero">
@@ -424,20 +429,29 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 stage.appendChild(renderer.domElement);stage.classList.add("gl");
 
-var scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,100);
-cam.position.set(0,1.75,10.2);cam.lookAt(0,1.55,0);
+var scene=new T.Scene(),cam=new T.PerspectiveCamera(25,1,.1,100);renderer.localClippingEnabled=true;
+cam.position.set(0,3.4,10);cam.lookAt(0,1.6,0);
 
-scene.add(new T.HemisphereLight(0xffffff,0x222222,.55));
+scene.add(new T.HemisphereLight(0xffffff,0x222222,.6));
 var fill=new T.PointLight(0xffffff,.9,30);fill.position.set(-3,2.5,5);scene.add(fill);
-var key=new T.DirectionalLight(0xffffff,1.3);key.position.set(3,5,6);scene.add(key);
-var rim=new T.DirectionalLight(0xffffff,1.1);rim.position.set(-5,3,-4);scene.add(rim);
+var key=new T.DirectionalLight(0xffffff,.95);key.position.set(3,5,6);scene.add(key);
+var rim=new T.DirectionalLight(0xffffff,.8);rim.position.set(-5,3,-4);scene.add(rim);
 
 var g=new T.Group();g.rotation.x=.06;scene.add(g);
 
 /* amber glass body, lathed from a profile */
 var P=[[0,0],[.82,0],[.95,.03],[1,.14],[1,2.02],[.97,2.17],[.88,2.3],[.7,2.42],[.5,2.5],[.43,2.56],[.43,2.74],[.47,2.77],[.47,2.84],[.4,2.86]].map(function(a){return new T.Vector2(a[0],a[1])});
-var glass=new T.MeshPhysicalMaterial({color:new T.Color(0x5a2008).convertSRGBToLinear(),roughness:.18,metalness:0,clearcoat:1,clearcoatRoughness:.03,reflectivity:.6});
-g.add(new T.Mesh(new T.LatheGeometry(P,96),glass));
+var glass=new T.MeshPhysicalMaterial({color:new T.Color(0xc8701e).convertSRGBToLinear(),roughness:.32,metalness:0,clearcoat:.25,clearcoatRoughness:.35,reflectivity:.25,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false});
+var shell=new T.Mesh(new T.LatheGeometry(P,96),glass);shell.renderOrder=3;g.add(shell);
+
+/* iodine liquid inside: stays level in the world and sloshes */
+var LV=1.86,plane=new T.Plane(new T.Vector3(0,-1,0),LV);
+var L=[[0,.06],[.88,.06],[.94,.16],[.94,1.98],[.9,2.14],[.78,2.28],[.55,2.4],[0,2.44]].map(function(a){return new T.Vector2(a[0],a[1])});
+var liq=new T.MeshStandardMaterial({color:new T.Color(0x4a1405).convertSRGBToLinear(),roughness:.3,metalness:0,clippingPlanes:[plane],side:T.DoubleSide});
+g.add(new T.Mesh(new T.LatheGeometry(L,72),liq));
+var surf=new T.Mesh(new T.CircleGeometry(.93,72),new T.MeshStandardMaterial({color:new T.Color(0x5a1a07).convertSRGBToLinear(),emissive:new T.Color(0x120401),roughness:.2,metalness:0,transparent:true,opacity:.95}));
+surf.renderOrder=2;scene.add(surf);
+var slo={x:0,z:0,vx:0,vz:0},pv=0,pt=.06,up=new T.Vector3(0,0,1),nrm=new T.Vector3(),pt3=new T.Vector3();
 
 /* wrap-around label drawn on a canvas */
 var cv=document.createElement("canvas");cv.width=2048;cv.height=480;var x=cv.getContext("2d");
@@ -456,15 +470,15 @@ x.fillStyle="#fff";x.fillRect(1560,40,420,400);x.fillStyle="#2b1607";x.font="bol
 x.font="22px Arial";x.fillText("Povidone-Iodine     1 g",1590,140);x.fillText("Purified water  q.s. 100 ml",1590,176);
 x.font="bold 20px Arial";x.fillText("BATCH  IG-2611-01",1590,250);x.fillText("MRP  ₹ 85.00",1590,286);x.fillText("EXP  11/2027",1590,322);x.fillText("NET VOL  100 ml",1590,358);
 var tex=new T.CanvasTexture(cv);tex.encoding=T.sRGBEncoding;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
-var lab=new T.Mesh(new T.CylinderGeometry(1.006,1.006,1.15,96,1,true,-Math.PI*.75,Math.PI*1.5),new T.MeshStandardMaterial({map:tex,roughness:.55,metalness:0}));
+var lab=new T.Mesh(new T.CylinderGeometry(1.006,1.006,1.15,96,1,true,-Math.PI*.75,Math.PI*1.5),new T.MeshStandardMaterial({map:tex,roughness:.75,metalness:0}));
 lab.position.y=1.02;g.add(lab);
 
 /* ridged chrome cap */
 var rc=document.createElement("canvas");rc.width=512;rc.height=8;var r=rc.getContext("2d");
 for(var i=0;i<512;i+=8){r.fillStyle="#fff";r.fillRect(i,0,4,8);r.fillStyle="#555";r.fillRect(i+4,0,4,8)}
 var bump=new T.CanvasTexture(rc);bump.wrapS=T.RepeatWrapping;
-var chrome=new T.MeshStandardMaterial({color:0xa8a8b0,metalness:.45,roughness:.26,bumpMap:bump,bumpScale:.03});
-var cap=new T.Mesh(new T.CylinderGeometry(.52,.52,.6,96),[chrome,new T.MeshStandardMaterial({color:0xb4b4bc,metalness:.45,roughness:.28}),chrome]);
+var chrome=new T.MeshStandardMaterial({color:0xa8a8b0,metalness:.3,roughness:.4,bumpMap:bump,bumpScale:.03});
+var cap=new T.Mesh(new T.CylinderGeometry(.52,.52,.6,96),[chrome,new T.MeshStandardMaterial({color:0xb4b4bc,metalness:.3,roughness:.42}),chrome]);
 cap.position.y=3.06;g.add(cap);
 
 function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
@@ -475,13 +489,21 @@ var auto=reduce?0:.7,vel=auto,tilt=.06,drag=null,last=performance.now(),visible=
 g.rotation.y=-.4;
 stage.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,t:performance.now()};stage.setPointerCapture(e.pointerId);stage.classList.add("grabbing");vel=0});
 stage.addEventListener("pointermove",function(e){if(!drag)return;var n=performance.now(),dx=e.clientX-drag.x,dt=Math.max(1,n-drag.t)/1000;
-  g.rotation.y+=dx*.012;vel=dx*.012/dt;tilt=Math.max(-.35,Math.min(.4,tilt+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY,t:n}});
+  g.rotation.y+=dx*.012;vel=dx*.012/dt;tilt=Math.max(-.25,Math.min(.3,tilt+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY,t:n}});
 function up(){if(!drag)return;drag=null;stage.classList.remove("grabbing");vel=Math.max(-14,Math.min(14,vel))}
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
 if("IntersectionObserver" in window)new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(stage);
 (function loop(n){requestAnimationFrame(loop);var dt=Math.min(.05,(n-last)/1000);last=n;if(!visible)return;
   if(!drag){vel+=(auto-vel)*Math.min(1,dt*1.6);g.rotation.y+=vel*dt;tilt+=(.06-tilt)*Math.min(1,dt*2)}
   g.rotation.x=tilt;g.position.y=reduce?0:Math.sin(n/1100)*.06;
+  /* slosh: a damped spring pushed by spin and tilt changes */
+  if(dt>0){var ax=-(vel-pv)/dt*.004,az=(tilt-pt)/dt*.35;pv=vel;pt=tilt;
+    slo.vx+=(-28*slo.x-3.2*slo.vx+ax)*dt;slo.vz+=(-28*slo.z-3.2*slo.vz+az)*dt;
+    slo.x=Math.max(-.22,Math.min(.22,slo.x+slo.vx*dt));slo.z=Math.max(-.22,Math.min(.22,slo.z+slo.vz*dt))}
+  g.updateMatrixWorld();pt3.set(0,LV,0);g.localToWorld(pt3);
+  nrm.set(slo.x,1,slo.z).normalize();
+  plane.setFromNormalAndCoplanarPoint(nrm.clone().negate(),pt3);
+  surf.position.copy(pt3);surf.quaternion.setFromUnitVectors(up,nrm);
   renderer.render(scene,cam)})(last);
 })();
 </script>
